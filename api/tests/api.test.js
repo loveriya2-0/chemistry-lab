@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
 import { verifyGoogleToken } from '../src/google.js';
-import { User, ContentItem } from '../src/models/index.js';
+import { User, ContentItem, Feedback } from '../src/models/index.js';
 
 // Google's servers are not called in tests: the "credential" is a JSON string we control.
 vi.mock('../src/google.js', () => ({
@@ -162,6 +162,46 @@ describe('content CRUD + review workflow', () => {
       .send({ type: 'question', data: { ...item, question: { en: 'TODO fix', hi: 'plain english' } } });
     expect(res.body.ok).toBe(false);
     expect(res.body.issues.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('student feedback', () => {
+  it('persists anonymous feedback with rating and screenshot for the authenticated inbox', async () => {
+    const payload = {
+      installId: 'install-feedback-123', kind: 'bug', message: 'The titration guide image is missing.',
+      rating: 2, screenshot: Buffer.from('test screenshot').toString('base64'), screenshotMimeType: 'image/png',
+    };
+    const submitted = await request(app).post('/api/v1/public/feedback').send(payload);
+    expect(submitted.status).toBe(201);
+    const stored = await Feedback.findOne({ installId: payload.installId }).lean();
+    expect(stored).toMatchObject({ kind: 'bug', rating: 2, screenshotMimeType: 'image/png', status: 'new' });
+    expect(stored.screenshot).toBe(payload.screenshot);
+
+    expect((await request(app).get('/api/v1/feedback')).status).toBe(401);
+    const inbox = await request(app).get('/api/v1/feedback').set(auth(editor));
+    expect(inbox.status).toBe(200);
+    expect(inbox.body).toEqual(expect.arrayContaining([expect.objectContaining({ _id: String(stored._id), rating: 2, kind: 'bug' })]));
+    expect(inbox.body.find((row) => row._id === String(stored._id))).not.toHaveProperty('screenshot');
+
+    const screenshot = await request(app).get(`/api/v1/feedback/${stored._id}/screenshot`).set(auth(editor));
+    expect(screenshot.status).toBe(200);
+    expect(screenshot.body).toEqual({ screenshot: payload.screenshot, mimeType: 'image/png' });
+
+    const updated = await request(app).put(`/api/v1/feedback/${stored._id}`).set(auth(editor)).send({ status: 'inProgress' });
+    expect(updated.status).toBe(200);
+    expect(updated.body.status).toBe('inProgress');
+  });
+
+  it('rejects invalid ratings and screenshots without valid MIME metadata', async () => {
+    const base = { message: 'Please fix this chemistry topic.' };
+    expect((await request(app).post('/api/v1/public/feedback').send({ ...base, rating: 0 })).status).toBe(400);
+    expect((await request(app).post('/api/v1/public/feedback').send({ ...base, rating: 6 })).status).toBe(400);
+    expect((await request(app).post('/api/v1/public/feedback').send({ ...base, screenshot: 'YWJj' })).status).toBe(400);
+    expect((await request(app).post('/api/v1/public/feedback').send({ ...base, screenshot: 'not base64!', screenshotMimeType: 'image/png' })).status).toBe(400);
+    const tooLarge = Buffer.alloc(1_050_003).toString('base64');
+    expect((await request(app).post('/api/v1/public/feedback').send({
+      ...base, screenshot: tooLarge, screenshotMimeType: 'image/png',
+    })).status).toBe(400);
   });
 });
 

@@ -104,6 +104,40 @@ abstract class AppStrings {
   String get focusHint;
   String get bookmarks;
   String get bookmarksHint;
+  String get feedbackTitle;
+  String get feedbackHomeTitle;
+  String get feedbackHomeHint;
+  String get feedbackShareExperience;
+  String get feedbackIntro;
+  String get feedbackRatingPrompt;
+  String get feedbackCategory;
+  String get feedbackDetails;
+  String get feedbackMessageHint;
+  String get feedbackMessageRequired;
+  String get feedbackMessageMinLength;
+  String get feedbackScreenshotOptional;
+  String get feedbackScreenshotHint;
+  String get feedbackChooseScreenshot;
+  String get feedbackRemoveScreenshot;
+  String get feedbackScreenshotAttached;
+  String get feedbackImageTooLarge;
+  String get feedbackUnsupportedImage;
+  String get feedbackSubmit;
+  String get feedbackThankYou;
+  String get feedbackSuccess;
+  String get feedbackDone;
+  String get feedbackRatingRequired;
+  String get feedbackSubmitFailed;
+  String get feedbackUnavailable;
+  String get feedbackConnectionError;
+  String get feedbackGreat;
+  String get feedbackGood;
+  String get feedbackNeedsImprovement;
+  String get feedbackThanksNote;
+  String get feedbackBugReport;
+  String get feedbackSuggestion;
+  String get feedbackContentIssue;
+  String get feedbackGeneral;
   String get search;
   String get settings;
   String get searchHint;
@@ -539,6 +573,74 @@ class EnStrings extends AppStrings {
   String get bookmarks => 'Bookmarks';
   @override
   String get bookmarksHint => 'Saved for revision';
+  @override
+  String get feedbackTitle => 'Feedback & Suggestions';
+  @override
+  String get feedbackHomeTitle => 'Feedback';
+  @override
+  String get feedbackHomeHint => 'Share your experience';
+  @override
+  String get feedbackShareExperience => 'Share your experience';
+  @override
+  String get feedbackIntro => 'Help us improve the Virtual Chemistry Lab';
+  @override
+  String get feedbackRatingPrompt => 'Rate your experience';
+  @override
+  String get feedbackCategory => 'Feedback category';
+  @override
+  String get feedbackDetails => 'Your feedback';
+  @override
+  String get feedbackMessageHint => 'Tell us about your experience, suggestion, or issue…';
+  @override
+  String get feedbackMessageRequired => 'Please enter your feedback';
+  @override
+  String get feedbackMessageMinLength => 'Please provide at least 10 characters';
+  @override
+  String get feedbackScreenshotOptional => 'Screenshot (optional)';
+  @override
+  String get feedbackScreenshotHint => 'A screenshot can help us understand the issue';
+  @override
+  String get feedbackChooseScreenshot => 'Choose screenshot';
+  @override
+  String get feedbackRemoveScreenshot => 'Remove';
+  @override
+  String get feedbackScreenshotAttached => 'Screenshot attached';
+  @override
+  String get feedbackImageTooLarge => 'This image is too large. Please choose a smaller image.';
+  @override
+  String get feedbackUnsupportedImage => 'Only JPEG, PNG, or WebP images are supported.';
+  @override
+  String get feedbackSubmit => 'Submit feedback';
+  @override
+  String get feedbackThankYou => 'Thank you!';
+  @override
+  String get feedbackSuccess => 'Your feedback was submitted. We’ll review it soon.';
+  @override
+  String get feedbackDone => 'Done';
+  @override
+  String get feedbackRatingRequired => 'Please select a star rating';
+  @override
+  String get feedbackSubmitFailed => 'Feedback could not be submitted. Please try again.';
+  @override
+  String get feedbackUnavailable => 'Feedback is unavailable because the server is not configured.';
+  @override
+  String get feedbackConnectionError => 'Could not connect to the server. Check your connection and try again.';
+  @override
+  String get feedbackGreat => 'Great!';
+  @override
+  String get feedbackGood => 'Good';
+  @override
+  String get feedbackNeedsImprovement => 'Needs improvement';
+  @override
+  String get feedbackThanksNote => 'Your feedback helps improve the app for everyone.';
+  @override
+  String get feedbackBugReport => 'Bug Report';
+  @override
+  String get feedbackSuggestion => 'Suggestion';
+  @override
+  String get feedbackContentIssue => 'Content Issue';
+  @override
+  String get feedbackGeneral => 'General Feedback';
   @override
   String get search => 'Search';
   @override
@@ -1276,6 +1378,74 @@ class HiStrings extends AppStrings {
   String get bookmarks => 'बुकमार्क';
   @override
   String get bookmarksHint => 'दोहराने के लिए सहेजे गए';
+  @override
+  String get feedbackTitle => 'प्रतिक्रिया और सुझाव';
+  @override
+  String get feedbackHomeTitle => 'प्रतिक्रिया';
+  @override
+  String get feedbackHomeHint => 'अपना अनुभव साझा करें';
+  @override
+  String get feedbackShareExperience => 'अपना अनुभव साझा करें';
+  @override
+  String get feedbackIntro => 'वर्चुअल केमिस्ट्री लैब को बेहतर बनाने में मदद करें';
+  @override
+  String get feedbackRatingPrompt => 'अपने अनुभव को रेट करें';
+  @override
+  String get feedbackCategory => 'प्रतिक्रिया का प्रकार';
+  @override
+  String get feedbackDetails => 'आपकी प्रतिक्रिया';
+  @override
+  String get feedbackMessageHint => 'अपने अनुभव, सुझाव या समस्या के बारे में बताएं…';
+  @override
+  String get feedbackMessageRequired => 'कृपया अपनी प्रतिक्रिया लिखें';
+  @override
+  String get feedbackMessageMinLength => 'कृपया कम से कम 10 अक्षर लिखें';
+  @override
+  String get feedbackScreenshotOptional => 'स्क्रीनशॉट (वैकल्पिक)';
+  @override
+  String get feedbackScreenshotHint => 'स्क्रीनशॉट से समस्या समझने में मदद मिल सकती है';
+  @override
+  String get feedbackChooseScreenshot => 'स्क्रीनशॉट चुनें';
+  @override
+  String get feedbackRemoveScreenshot => 'हटाएं';
+  @override
+  String get feedbackScreenshotAttached => 'स्क्रीनशॉट जोड़ा गया';
+  @override
+  String get feedbackImageTooLarge => 'यह छवि बहुत बड़ी है। छोटी छवि चुनें।';
+  @override
+  String get feedbackUnsupportedImage => 'केवल JPEG, PNG या WebP छवियां समर्थित हैं।';
+  @override
+  String get feedbackSubmit => 'प्रतिक्रिया भेजें';
+  @override
+  String get feedbackThankYou => 'धन्यवाद!';
+  @override
+  String get feedbackSuccess => 'आपकी प्रतिक्रिया भेज दी गई है। हम इसकी समीक्षा करेंगे।';
+  @override
+  String get feedbackDone => 'हो गया';
+  @override
+  String get feedbackRatingRequired => 'कृपया स्टार रेटिंग चुनें';
+  @override
+  String get feedbackSubmitFailed => 'प्रतिक्रिया नहीं भेजी जा सकी। कृपया फिर कोशिश करें।';
+  @override
+  String get feedbackUnavailable => 'प्रतिक्रिया सर्वर उपलब्ध नहीं है।';
+  @override
+  String get feedbackConnectionError => 'सर्वर से कनेक्ट नहीं हो सका। इंटरनेट जांचें और फिर कोशिश करें।';
+  @override
+  String get feedbackGreat => 'बहुत अच्छा!';
+  @override
+  String get feedbackGood => 'अच्छा';
+  @override
+  String get feedbackNeedsImprovement => 'सुधार की ज़रूरत है';
+  @override
+  String get feedbackThanksNote => 'आपकी प्रतिक्रिया सभी के लिए ऐप को बेहतर बनाने में मदद करती है।';
+  @override
+  String get feedbackBugReport => 'समस्या रिपोर्ट';
+  @override
+  String get feedbackSuggestion => 'सुझाव';
+  @override
+  String get feedbackContentIssue => 'सामग्री में समस्या';
+  @override
+  String get feedbackGeneral => 'सामान्य प्रतिक्रिया';
   @override
   String get search => 'खोज';
   @override

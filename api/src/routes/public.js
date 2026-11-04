@@ -70,6 +70,13 @@ r.post('/feedback', rateLimit({ windowMs: 3600_000, limit: 10 }), wrap(async (re
   const b = z.object({
     installId: z.string().max(64).optional(), kind: z.enum(['bug', 'content', 'idea', 'other']).default('other'),
     message: z.string().min(3).max(4000), contentRef: z.string().max(120).optional(), appVersion: z.string().max(20).optional(),
+    rating: z.number().int().min(1).max(5).optional(),
+    screenshot: z.string().min(4).max(1_400_000).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/).optional(),
+    screenshotMimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']).optional(),
+  }).superRefine((body, ctx) => {
+    if (Boolean(body.screenshot) !== Boolean(body.screenshotMimeType)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Screenshot data and MIME type must be sent together' });
+    }
   }).parse(req.body);
   await Feedback.create(b);
   res.status(201).json({ ok: true });

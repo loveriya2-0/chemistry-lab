@@ -30,15 +30,17 @@ Login: `admin@lab.local` / `Admin12345` (data is lost when the API stops).
 
 Roles: `admin` (all), `editor` (content, announcements, feedback, revenue view), `reviewer` (review/verify).
 
-## App-facing endpoints (for the Flutter app, not yet wired)
+## App-facing endpoints
 - `GET  /api/v1/public/content/:type?since=` — reviewed content only
 - `GET  /api/v1/public/config` — min version, maintenance, flags, announcements
-- `POST /api/v1/public/install`, `/events`, `/feedback`
+- `POST /api/v1/public/install` — anonymous install metadata
+- `POST /api/v1/public/events` — app events (endpoint ready; app event reporting is not wired yet)
+- `POST /api/v1/public/feedback` — anonymous student feedback; accepts `kind` (`bug`, `content`, `idea`, `other`), `message`, optional `rating` (1–5), optional `installId`, and optional base64 `screenshot` with `screenshotMimeType` (`image/jpeg`, `image/png`, or `image/webp`). Screenshot data and MIME type must be supplied together. Submissions are stored in MongoDB and appear in the authenticated console Feedback inbox.
 - `POST /api/v1/internal/purchases` (header `x-internal-secret`) — call from `server/functions` after Google Play verification
 
 ## Flutter app connection
 Build the app with `--dart-define=CONTENT_API_URL=https://lab-console-api.wearepartnerha.workers.dev` (empty = fully offline, as before).
-- On launch the app sends an anonymous install ping and downloads reviewed content (`lib/sync/remote_content.dart`), cached in SharedPreferences.
+- On launch the app sends an anonymous install ping and downloads reviewed content (`lib/sync/remote_content.dart`), cached in SharedPreferences. The Feedback & Suggestions form posts to `/api/v1/public/feedback`; staff review, filter, update status, and view attached screenshots in the authenticated console inbox.
 - `ContentRepository` merges the cache over the bundled JSON: console items replace bundled ones with the same id, and new items are added. The merge happens at the next launch, so a screen never changes while being read. Offline or a bad cache → bundled content.
 - Limitation: un-publishing an item in the console does not hide a bundled copy until the next app release.
 - Purchases: set `CONSOLE_API_URL` and `CONSOLE_INTERNAL_SECRET` (same value as the API's `INTERNAL_SECRET`) on the `verifyPurchase` function and it reports orders and refunds to the console. Test purchases are skipped.

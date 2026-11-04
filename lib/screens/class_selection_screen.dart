@@ -8,14 +8,17 @@ import '../data/focus_session_store.dart';
 import '../data/practical_attempt_store.dart';
 import '../data/practicals_repository.dart';
 import '../l10n/app_strings.dart';
+import '../l10n/feedback_copy.dart';
 import '../l10n/study_strings.dart';
 import '../study/personal_notes_store.dart';
 import '../state/app_state.dart';
+import '../state/language_controller.dart';
 import '../widgets/language_toggle.dart';
 import '../widgets/ui_kit.dart';
 import 'board_selection_screen.dart';
 import 'bookmarks_screen.dart';
 import 'chapter_list_screen.dart';
+import 'feedback_screen.dart';
 import 'home_study_dashboard.dart';
 import 'main_shell.dart';
 import 'my_notes_screen.dart';
@@ -171,6 +174,13 @@ class _ClassSelectionScreenState extends State<ClassSelectionScreen> {
                     title: context.study.revision,
                     hint: context.study.revisionHint,
                     onTap: () => push(const RevisionScreen()),
+                  ),
+                  _ExploreTile(
+                    icon: Icons.feedback_rounded,
+                    color: LabColors.primary,
+                    title: FeedbackCopy.of(context.watch<LanguageController>().language).homeTitle,
+                    hint: FeedbackCopy.of(context.watch<LanguageController>().language).homeHint,
+                    onTap: () => push(const FeedbackScreen()),
                   ),
                 ],
               ),

@@ -171,8 +171,12 @@ r.patch('/purchases/:orderId', requireRole(), wrap(async (req, res) => {
 }));
 
 // ---------- announcements / feedback ----------
-const simpleCrud = (path, Model, schema, entity) => {
-  r.get(path, wrap(async (_req, res) => res.json(await Model.find().sort({ createdAt: -1 }).limit(500).lean())));
+const simpleCrud = (path, Model, schema, entity, listSelect) => {
+  r.get(path, wrap(async (_req, res) => {
+    const query = Model.find();
+    if (listSelect) query.select(listSelect);
+    res.json(await query.sort({ createdAt: -1 }).limit(500).lean());
+  }));
   r.post(path, requireRole('editor'), wrap(async (req, res) => {
     const doc = await Model.create(schema.parse(req.body));
     audit(req, 'create', entity, String(doc._id), `Created ${entity}`);
@@ -197,10 +201,17 @@ simpleCrud('/announcements', Announcement, z.object({
   active: z.boolean().default(true), startsAt: z.coerce.date().optional(), endsAt: z.coerce.date().optional(),
 }), 'announcement');
 
+r.get('/feedback/:id/screenshot', wrap(async (req, res) => {
+  const feedback = await Feedback.findById(req.params.id).select('screenshot screenshotMimeType').lean();
+  if (!feedback) throw new HttpError(404, 'Feedback not found');
+  if (!feedback.screenshot) throw new HttpError(404, 'No screenshot attached');
+  res.json({ screenshot: feedback.screenshot, mimeType: feedback.screenshotMimeType });
+}));
+
 simpleCrud('/feedback', Feedback, z.object({
   status: z.enum(['new', 'inProgress', 'resolved']).default('new'), reply: z.string().max(2000).optional(),
   message: z.string().default('-'), kind: z.enum(['bug', 'content', 'idea', 'other']).default('other'),
-}), 'feedback');
+}), 'feedback', '-screenshot');
 
 // ---------- app config ----------
 const configSchema = z.object({
