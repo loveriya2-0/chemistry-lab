@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Virtual Chemistry Lab - WhatIf Sandbox: Free-form chemical experimentation. Drag any chemicals together and discover reactions!">
+    <meta name="keywords" content="chemistry, virtual lab, sandbox, reactions, experiments, CBSE, interactive">
+    <meta name="author" content="Virtual Chemistry Lab">
+    <meta property="og:title" content="WhatIf Sandbox - Virtual Chemistry Lab">
+    <meta property="og:description" content="Free-form chemical experimentation. Mix any chemicals and see what happens!">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/og-image.png">
+    <title>WhatIf Sandbox - Virtual Chemistry Lab</title>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="assets/css/main.css" as="style">
+    <link rel="preload" href="assets/css/lab.css" as="style">
+    <link rel="preload" href="assets/css/whatif.css" as="style">
+    <link rel="preload" href="assets/js/whatif-sandbox.js" as="script">
+    <link rel="preload" href="assets/js/data/lab-reactions.js" as="script">
+    <link rel="preload" href="assets/js/data/reaction-rules.js" as="script">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/lab.css">
+    <link rel="stylesheet" href="assets/css/whatif.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header class="header" role="banner">
+        <nav class="nav container" aria-label="Main navigation">
+            <a href="landing.html" class="nav__logo" aria-label="Virtual Chemistry Lab - Home">
+                <img class="nav__logo-icon" src="assets/images/logo.png" alt="" width="36" height="36" decoding="async">
+                <span class="nav__logo-text">Virtual Chemistry Lab</span>
+            </a>
+
+            <div class="nav__links" id="navLinks">
+                <a href="landing.html" class="nav__link" data-page="home">Home</a>
+                <a href="#features" class="nav__link" data-page="features">Features</a>
+                <a href="#classes" class="nav__link" data-page="classes">Classes</a>
+                <a href="whatif.html" class="nav__link nav__link--active" data-page="whatif" aria-current="page">WhatIf Sandbox</a>
+                <a href="#about" class="nav__link" data-page="about">About</a>
+                <a href="#contact" class="nav__link" data-page="contact">Contact</a>
+            </div>
+
+            <div class="nav__actions">
+                <button class="btn btn--ghost nav__lang-toggle" id="langToggle" aria-label="Toggle language" aria-pressed="false">
+                    <span class="lang-current" data-en="EN" data-hi="हि">EN</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <button class="btn btn--ghost nav__theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <button class="nav__menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <span class="hamburger" aria-hidden="true"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero hero--whatif" aria-labelledby="hero-title">
+            <div class="hero__bg" aria-hidden="true">
+                <div class="hero__particles" id="heroParticles"></div>
+            </div>
+            <div class="container hero__content">
+                <div class="hero__text">
+                    <span class="hero__badge" data-i18n="whatif.badge">WhatIf Sandbox</span>
+                    <h1 class="hero__title" id="hero-title" data-i18n="whatif.title">
+                        <span class="hero__title-line">What happens if you mix</span>
+                        <span class="hero__title-line hero__title-line--accent">any chemicals?</span>
+                    </h1>
+                    <p class="hero__description" data-i18n="whatif.description">Free-form experimentation playground. Drag chemicals from the shelf into the beaker and discover reactions in real-time — no guided steps, just pure chemistry curiosity.</p>
+                    <div class="hero__actions">
+                        <a href="landing.html#demo" class="btn btn--primary btn--lg" data-i18n="whatif.viewDemo">View Demo</a>
+                    </div>
+                </div>
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="hero__device">
+                        <div class="hero__device-frame">
+                            <div class="hero__device-screen" id="heroScreen">
+                                <div class="hero__demo-placeholder">
+                                    <svg class="hero__flask-icon" viewBox="0 0 100 120" aria-hidden="true">
+                                        <path d="M30 10 L20 90 Q30 105 50 105 Q70 105 80 90 L70 10" fill="none" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M35 30 Q50 45 65 30" stroke="var(--color-primary)" stroke-width="2" opacity="0.5"/>
+                                        <circle cx="50" cy="60" r="15" fill="var(--color-primary)" opacity="0.3"/>
+                                        <circle cx="45" cy="55" r="3" fill="var(--color-primary)" opacity="0.6"/>
+                                        <circle cx="55" cy="65" r="2" fill="var(--color-primary)" opacity="0.4"/>
+                                    </svg>
+                                    <p class="hero__logo-text" data-i18n="whatif.badge">WhatIf Sandbox</p>
+                                    <span class="hero__logo-sub" data-i18n="whatif.tagline">Mix. Observe. Discover.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero__device-reflection" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WhatIf Sandbox Section -->
+        <section class="whatif-sandbox" id="sandbox" aria-labelledby="sandbox-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag" data-i18n="whatif.tag">Free Experimentation</span>
+                    <h2 class="section-header__title" id="sandbox-title" data-i18n="whatif.sandboxTitle">Chemistry Sandbox</h2>
+                    <p class="section-header__description" data-i18n="whatif.sandboxDesc">All chemicals available. Drag any combination into the beaker. Reactions happen automatically. Reset and try again.</p>
+                </header>
+
+                <div class="whatif__layout" id="whatifLayout">
+                    <!-- Chemical Shelf (Left) -->
+                    <aside class="whatif__shelf" id="chemicalShelf" role="region" aria-label="Chemical shelf">
+                        <div class="whatif__shelf-header">
+                            <h3 class="whatif__shelf-title" data-i18n="whatif.chemicals">All Chemicals</h3>
+                            <div class="whatif__shelf-search">
+                                <label for="chemicalSearch" class="visually-hidden" data-i18n="whatif.searchChemicals">Search chemicals</label>
+                                <input type="search" id="chemicalSearch" class="whatif__search-input" placeholder="Search chemicals..." aria-label="Search chemicals">
+                                <svg class="whatif__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="M21 21l-4.35-4.35"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="whatif__shelf-filters" role="group" aria-label="Filter by type">
+                            <button class="whatif__filter-btn whatif__filter-btn--active" data-filter="all" data-i18n="whatif.allTypes">All</button>
+                            <button class="whatif__filter-btn" data-filter="acid" data-i18n="whatif.filterAcid">Acids</button>
+                            <button class="whatif__filter-btn" data-filter="base" data-i18n="whatif.filterBase">Bases</button>
+                            <button class="whatif__filter-btn" data-filter="salt" data-i18n="whatif.filterSalt">Salts</button>
+                            <button class="whatif__filter-btn" data-filter="metal" data-i18n="whatif.filterMetal">Metals</button>
+                            <button class="whatif__filter-btn" data-filter="indicator" data-i18n="whatif.filterIndicator">Indicators</button>
+                            <button class="whatif__filter-btn" data-filter="organic" data-i18n="whatif.filterOrganic">Organic</button>
+                            <button class="whatif__filter-btn" data-filter="gas" data-i18n="whatif.filterGas">Gases</button>
+                            <button class="whatif__filter-btn" data-filter="other" data-i18n="whatif.filterOther">Other</button>
+                        </div>
+                        <div class="whatif__chemical-list" id="chemicalList" role="listbox" aria-label="Available chemicals">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </aside>
+
+                    <!-- Main Workspace (Center) -->
+                    <div class="whatif__workspace" role="region" aria-label="Experiment workspace">
+                        <!-- Beaker Area -->
+                        <div class="whatif__beaker-area" id="beakerArea">
+                            <div class="whatif__beaker-wrapper">
+                                <!-- Gas/steam effects -->
+                                <div class="whatif__gas-effect" id="gasEffect" aria-hidden="true"></div>
+
+                                <!-- Heating indicator -->
+                                <div class="whatif__heating-indicator" id="heatingIndicator" aria-hidden="true">
+                                    <svg class="whatif__flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2.01-1.16-2.98A15.045 15.045 0 0 0 12 3.83 2.5 2.5 0 0 1 14.5 6.5c0 .65-.2 1.06-.45 1.48A14.982 14.982 0 0 1 19.17 12 2.5 2.5 0 0 1 16.5 14.5c-.36 0-.71-.12-1-.3a14.823 14.823 0 0 1-7-.3c-.29.18-.64.3-1 .3zm8.5 6A15.018 15.018 0 0 1 12 22c-4.14 0-7.48-1.79-9.49-4.5A2.5 2.5 0 0 1 5.5 14.5c.36 0 .71.12 1 .3a14.82 14.82 0 0 0 7 .3c.29-.18.64-.3 1-.3A2.5 2.5 0 0 0 17 14.5c0 2.82 1.45 5.27 3.64 7.5.85.92 2.27 1.03 3.16.2.72-.67 1.03-1.95.4-2.92z"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Beaker SVG -->
+                                <svg class="whatif__beaker" id="beaker" viewBox="0 0 200 280" aria-label="Virtual beaker - drop chemicals here" role="img">
+                                    <defs>
+                                        <linearGradient id="beakerGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+                                            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+                                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.2"/>
+                                        </linearGradient>
+                                        <filter id="liquidShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.1"/>
+                                        </filter>
+                                        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                                            <feGaussianBlur stdDeviation="4" result="blur"/>
+                                            <feMerge>
+                                                <feMergeNode in="blur"/>
+                                                <feMergeNode in="SourceGraphic"/>
+                                            </feMerge>
+                                        </filter>
+                                    </defs>
+
+                                    <!-- Beaker glass walls -->
+                                    <path class="whatif__beaker-glass" d="M50 40 L40 240 Q50 260 150 260 Q160 240 160 240 L150 40 Z"
+                                          fill="url(#beakerGlass)" stroke="#B8D8E6" stroke-width="2" stroke-linejoin="round"/>
+                                    <path class="whatif__beaker-glass-inner" d="M55 45 L50 230 Q58 245 142 245 Q150 230 145 45 Z"
+                                          fill="none" stroke="#B8D8E6" stroke-width="1" stroke-opacity="0.5"/>
+
+                                    <!-- Volume markings -->
+                                    <g class="whatif__beaker-markings" id="beakerMarkings">
+                                        <!-- Rendered by JS -->
+                                    </g>
+
+                                    <!-- Liquid -->
+                                    <path class="whatif__beaker-liquid" id="beakerLiquid"
+                                          d="M52 230 Q58 245 142 245 Q150 230 148 230 L148 230 Q142 245 58 245 Q52 230 52 230 Z"
+                                          fill="#E3F3F0" filter="url(#liquidShadow)" style="transform: scaleY(0); transform-origin: center 230;">
+                                    </path>
+
+                                    <!-- Solid/precipitate layer -->
+                                    <path class="whatif__beaker-solid" id="beakerSolid"
+                                          d="M52 230 Q58 245 142 245 Q150 230 148 230 L148 230 Q142 245 58 245 Q52 230 52 230 Z"
+                                          fill="#F1F1EC" style="transform: scaleY(0); transform-origin: center 230; display: none;">
+                                    </path>
+
+                                    <!-- Precipitate particles -->
+                                    <g class="whatif__beaker-precipitate" id="beakerPrecipitate" style="display: none;"></g>
+
+                                    <!-- Bubbles -->
+                                    <g class="whatif__beaker-bubbles" id="beakerBubbles" style="display: none;"></g>
+
+                                    <!-- Fumes/gas -->
+                                    <g class="whatif__beaker-fumes" id="beakerFumes" style="display: none;"></g>
+
+                                    <!-- Stirrer -->
+                                    <g class="whatif__beaker-stirrer" id="beakerStirrer" style="display: none;">
+                                        <line x1="100" y1="30" x2="100" y2="220" stroke="#876044" stroke-width="3" stroke-linecap="round"/>
+                                        <ellipse cx="100" cy="220" rx="15" ry="4" fill="#563B2A"/>
+                                    </g>
+
+                                    <!-- Thermometer -->
+                                    <g class="whatif__beaker-thermometer" id="beakerThermometer" style="display: none;">
+                                        <rect x="155" y="35" width="6" height="120" rx="3" fill="#102B35"/>
+                                        <rect x="153" y="155" width="10" height="10" rx="2" fill="#B42338"/>
+                                        <rect x="153" y="55" width="10" height="100" rx="2" fill="#B42338" style="transform: scaleY(0); transform-origin: bottom;" class="whatif__thermometer-mercury">
+                                        </rect>
+                                    </g>
+                                </svg>
+
+                                <!-- Drop zone indicator -->
+                                <div class="whatif__drop-zone" id="dropZone" aria-hidden="true">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                        <path d="M12 22V12M8 16l4-4 4 4"/>
+                                    </svg>
+                                    <span data-i18n="whatif.dropHere">Drop chemical here</span>
+                                </div>
+                            </div>
+
+                            <!-- Beaker info -->
+                            <div class="whatif__beaker-info" id="beakerInfo">
+                                <div class="whatif__beaker-info-item">
+                                    <span class="whatif__beaker-info-label" data-i18n="whatif.volume">Volume</span>
+                                    <span class="whatif__beaker-info-value" id="volumeDisplay">0 mL</span>
+                                </div>
+                                <div class="whatif__beaker-info-item">
+                                    <span class="whatif__beaker-info-label" data-i18n="whatif.temperature">Temp</span>
+                                    <span class="whatif__beaker-info-value" id="tempDisplay">25°C</span>
+                                </div>
+                                <div class="whatif__beaker-info-item">
+                                    <span class="whatif__beaker-info-label" data-i18n="whatif.color">Color</span>
+                                    <span class="whatif__beaker-info-value" id="colorDisplay" data-i18n="whatif.clear">Clear</span>
+                                </div>
+                                <div class="whatif__beaker-info-item">
+                                    <span class="whatif__beaker-info-label" data-i18n="whatif.ph">pH</span>
+                                    <span class="whatif__beaker-info-value" id="phDisplay">7.0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Bar -->
+                        <div class="whatif__actions" role="group" aria-label="Experiment actions">
+                            <button class="btn btn--secondary whatif__action-btn" id="stirBtn" aria-label="Stir mixture" title="Stir">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                                </svg>
+                                <span data-i18n="whatif.stir">Stir</span>
+                            </button>
+                            <button class="btn btn--ghost whatif__action-btn" id="heatBtn" aria-label="Heat beaker" title="Heat">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2.01-1.16-2.98A15.045 15.045 0 0 0 12 3.83 2.5 2.5 0 0 1 14.5 6.5c0 .65-.2 1.06-.45 1.48A14.982 14.982 0 0 1 19.17 12 2.5 2.5 0 0 1 16.5 14.5c-.36 0-.71-.12-1-.3a14.823 14.823 0 0 1-7-.3c-.29.18-.64.3-1 .3zm8.5 6A15.018 15.018 0 0 1 12 22c-4.14 0-7.48-1.79-9.49-4.5A2.5 2.5 0 0 1 5.5 14.5c.36 0 .71.12 1 .3a14.82 14.82 0 0 0 7 .3c.29-.18.64-.3 1-.3A2.5 2.5 0 0 0 17 14.5c0 2.82 1.45 5.27 3.64 7.5.85.92 2.27 1.03 3.16.2.72-.67 1.03-1.95.4-2.92z"/>
+                                </svg>
+                                <span data-i18n="whatif.heat">Heat</span>
+                            </button>
+                            <button class="btn btn--ghost whatif__action-btn" id="coolBtn" aria-label="Cool beaker" title="Cool">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                                    <path d="M16 8h-4a4 4 0 0 0 0 8h4"/>
+                                </svg>
+                                <span data-i18n="whatif.cool">Cool</span>
+                            </button>
+                            <div class="whatif__actions-divider" aria-hidden="true"></div>
+                            <button class="btn btn--primary whatif__action-btn whatif__action-btn--prominent" id="resetBtn" aria-label="Reset experiment" title="Clear beaker">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M21 12a9 9 0 1 1-9 9 9.75 9.75 0 0 1 6.74-2.74L21 16"/>
+                                </svg>
+                                <span data-i18n="whatif.reset">Clear Beaker</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Observation / Reaction Log Panel (Right) -->
+                    <aside class="whatif__panel" id="observationPanel" role="region" aria-label="Observations and reactions" aria-live="polite">
+                        <div class="whatif__panel-header">
+                            <h3 class="whatif__panel-title" data-i18n="whatif.observations">Observations</h3>
+                            <button class="btn btn--ghost btn--sm whatif__panel-clear" id="clearObservationsBtn" aria-label="Clear observations" title="Clear log">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="whatif__panel-content" id="observationContent">
+                            <div class="whatif__panel-placeholder">
+                                <svg class="whatif__placeholder-icon" viewBox="0 0 60 60" aria-hidden="true">
+                                    <circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <path d="M30 15v20l15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                                </svg>
+                                <p class="whatif__placeholder-text" data-i18n="whatif.noObservations">Add chemicals to the beaker to see observations</p>
+                                <p class="whatif__placeholder-hint" data-i18n="whatif.hint">Try: Acid + Metal, Acid + Carbonate, Acid + Base, Metal + Salt solution...</p>
+                            </div>
+                        </div>
+
+                        <!-- Reaction Summary -->
+                        <div class="whatif__reaction-summary" id="reactionSummary" hidden>
+                            <h4 class="whatif__summary-title" data-i18n="whatif.reactionDetected">Reaction Detected!</h4>
+                            <div class="whatif__summary-content" id="reactionSummaryContent">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Current Contents -->
+                        <div class="whatif__contents" id="beakerContents" role="list" aria-label="Beaker contents">
+                            <h4 class="whatif__contents-title" data-i18n="whatif.inBeaker">In the Beaker</h4>
+                            <ul class="whatif__contents-list" id="contentsList">
+                                <!-- Rendered by JS -->
+                                <li class="whatif__contents-empty" data-i18n="whatif.empty">Beaker is empty</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Reactions Guide -->
+        <section class="whatif-guide" id="guide" aria-labelledby="guide-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag" data-i18n="whatif.guideTag">Quick Reference</span>
+                    <h2 class="section-header__title" id="guide-title" data-i18n="whatif.guideTitle">Common Reactions to Try</h2>
+                    <p class="section-header__description" data-i18n="whatif.guideDesc">Explore these classic chemistry reactions in the sandbox</p>
+                </header>
+
+                <div class="whatif-guide__grid" id="guideGrid">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Highlight -->
+        <section class="whatif-features" aria-labelledby="features-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag" data-i18n="whatif.featuresTag">Why WhatIf?</span>
+                    <h2 class="section-header__title" id="features-title" data-i18n="whatif.featuresTitle">Designed for Discovery</h2>
+                </header>
+
+                <div class="whatif-features__grid">
+                    <article class="whatif-feature">
+                        <div class="whatif-feature__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 24l6 6 12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="whatif-feature__title" data-i18n="whatif.featFree.title">Free Exploration</h3>
+                        <p class="whatif-feature__text" data-i18n="whatif.featFree.desc">No guided steps, no wrong answers. Mix any chemicals and see what happens — just like a real lab bench.</p>
+                    </article>
+
+                    <article class="whatif-feature">
+                        <div class="whatif-feature__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M24 4L6 14V34L24 44L42 34V14L24 4Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M24 14V34M14 24H34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="whatif-feature__title" data-i18n="whatif.featReal.title">Real Chemistry</h3>
+                        <p class="whatif-feature__text" data-i18n="whatif.featReal.desc">Reactions based on actual chemical principles — precipitates, gas evolution, color changes, pH shifts, temperature effects.</p>
+                    </article>
+
+                    <article class="whatif-feature">
+                        <div class="whatif-feature__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <rect x="8" y="8" width="32" height="32" rx="6" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 20H32M16 28H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="36" cy="12" r="6" stroke="currentColor" stroke-width="2"/>
+                                <path d="M38 10L40 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="whatif-feature__title" data-i18n="whatif.featInstant.title">Instant Feedback</h3>
+                        <p class="whatif-feature__text" data-i18n="whatif.featInstant.desc">See observations in real-time with visual effects: bubbles, precipitates, color changes, fumes, and more.</p>
+                    </article>
+
+                    <article class="whatif-feature">
+                        <div class="whatif-feature__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M14 34L24 14L34 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M18 26H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="34" r="4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3 class="whatif-feature__title" data-i18n="whatif.featLearn.title">Learn by Doing</h3>
+                        <p class="whatif-feature__text" data-i18n="whatif.featLearn.desc">Reaction summaries show balanced equations, observations, and explanations. Perfect for CBSE practical prep.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta" id="contact" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta__card">
+                    <div class="cta__content">
+                        <h2 class="cta__title" id="cta-title" data-i18n="cta.title">Explore More</h2>
+                        <p class="cta__description" data-i18n="cta.description">Discover all features of Virtual Chemistry Lab including interactive experiments, NCERT-aligned notes, PYQs, and AI tutor for CBSE Classes 9–12.</p>
+                        <div class="cta__actions">
+                            <a href="landing.html" class="btn btn--primary btn--lg" data-i18n="cta.download">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                                </svg>
+                                Download for Android
+                            </a>
+                            <a href="landing.html" class="btn btn--outline btn--lg" data-i18n="cta.github">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a href="landing.html" class="footer__logo" aria-label="Virtual Chemistry Lab - Home">
+                        <img class="footer__logo-icon" src="assets/images/logo.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+                        <span class="footer__logo-text">Virtual Chemistry Lab</span>
+                    </a>
+                    <p class="footer__tagline" data-i18n="footer.tagline">Interactive chemistry learning for CBSE Classes 9–12. Virtual experiments, verified notes, and exam preparation.</p>
+                    <div class="footer__social">
+                        <a href="#" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Twitter" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Email" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="footer__nav" aria-label="Footer navigation">
+                    <div class="footer__nav-group">
+                        <h4 class="footer__nav-title" data-i18n="footer.navApp">App</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="landing.html#features" data-i18n="footer.features">Features</a></li>
+                            <li><a href="landing.html#classes" data-i18n="footer.classes">Classes</a></li>
+                            <li><a href="whatif.html" data-i18n="footer.whatif">WhatIf Sandbox</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-group">
+                        <h4 class="footer__nav-title" data-i18n="footer.navContent">Content</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#" data-i18n="footer.notes">Chemistry Notes</a></li>
+                            <li><a href="#" data-i18n="footer.reactions">Chemical Reactions</a></li>
+                            <li><a href="#" data-i18n="footer.formulas">Important Formulas</a></li>
+                            <li><a href="#" data-i18n="footer.pyqs">Previous Year Questions</a></li>
+                            <li><a href="#" data-i18n="footer.practicals">Virtual Practicals</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-group">
+                        <h4 class="footer__nav-title" data-i18n="footer.navSupport">Support</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#" data-i18n="footer.faq">FAQ</a></li>
+                            <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+                            <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+                            <li><a href="#contact" data-i18n="footer.contact">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-group">
+                        <h4 class="footer__nav-title" data-i18n="footer.navLegal">Legal</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#" data-i18n="footer.disclaimer">Disclaimer</a></li>
+                            <li><a href="#" data-i18n="footer.sources">Content Sources</a></li>
+                            <li><a href="#" data-i18n="footer.license">License</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright" data-i18n="footer.copyright">© 2025 Virtual Chemistry Lab. All content verified from NCERT & official CBSE curriculum.</p>
+                <p class="footer__disclaimer" data-i18n="footer.disclaimerText">This is a demo website. The actual app is available for Android download. Virtual simulations supplement but do not replace real laboratory work under teacher supervision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-label="Notifications"></div>
+
+    <!-- Test marker (updated by module) -->
+    <div id="load-test-marker" style="position:fixed;bottom:10px;right:10px;padding:8px 12px;background:#666;color:white;font-size:12px;font-family:monospace;z-index:9999;border-radius:4px;">⏳ Page loaded, waiting for module...</div>
+
+    <!-- Inline error catcher - runs before modules -->
+    <script>
+        window.moduleErrors = [];
+        window.addEventListener('error', function(e) {
+            window.moduleErrors.push({msg: e.message, filename: e.filename, lineno: e.lineno});
+            const m = document.getElementById('load-test-marker');
+            if (m) {
+                m.textContent = '✗ Error: ' + e.message;
+                m.style.background = '#B42338';
+            }
+        });
+        window.addEventListener('unhandledrejection', function(e) {
+            window.moduleErrors.push({msg: e.reason?.message || String(e.reason)});
+            const m = document.getElementById('load-test-marker');
+            if (m) {
+                m.textContent = '✗ Promise error: ' + (e.reason?.message || String(e.reason));
+                m.style.background = '#B42338';
+            }
+        });
+    </script>
+
+    <!-- Test marker -->
+    <div id="load-test-marker" style="position:fixed;bottom:10px;right:10px;padding:8px 12px;background:#666;color:white;font-size:12px;font-family:monospace;z-index:9999;border-radius:4px;">⏳ Loading...</div>
+
+    <!-- Initialization script (regular script with dynamic imports) -->
+    <script src="assets/js/whatif-init.js"></script>
+
+    <!-- whatif-sandbox.js loads as module (will use window globals) -->
+    <script type="module" src="assets/js/whatif-sandbox.js"></script>
+</body>
+</html>

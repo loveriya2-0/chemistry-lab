@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Virtual Chemistry Lab - Interactive chemistry learning platform with virtual experiments, NCERT-aligned notes, PYQs, and AI tutor for CBSE Classes 9-12">
+    <meta name="keywords" content="chemistry, virtual lab, CBSE, NCERT, science education, interactive experiments, class 9, class 10, class 11, class 12">
+    <meta name="author" content="Virtual Chemistry Lab">
+    <meta property="og:title" content="Virtual Chemistry Lab">
+    <meta property="og:description" content="Do real chemistry practicals safely. Interactive experiments, notes, PYQs, and AI tutor for CBSE Classes 9-12.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Virtual Chemistry Lab logo - a neon flask with atom and molecule details">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="Virtual Chemistry Lab logo">
+    <title>Virtual Chemistry Lab - Learn Chemistry Interactively</title>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="assets/css/main.css" as="style">
+    <link rel="preload" href="assets/js/main.js" as="script">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header class="header" role="banner">
+        <nav class="nav container" aria-label="Main navigation">
+            <a href="landing.html" class="nav__logo" aria-label="Virtual Chemistry Lab - Home">
+                <img class="nav__logo-icon" src="assets/images/logo.png" alt="" width="36" height="36" decoding="async">
+                <span class="nav__logo-text">Virtual Chemistry Lab</span>
+            </a>
+
+            <div class="nav__links" id="navLinks">
+                <a href="landing.html" class="nav__link" data-page="home">Home</a>
+                <a href="#features" class="nav__link" data-page="features">Features</a>
+                <a href="#classes" class="nav__link" data-page="classes">Classes</a>
+                <a href="whatif.html" class="nav__link" data-page="whatif">WhatIf Sandbox</a>
+                <a href="#about" class="nav__link" data-page="about">About</a>
+                <a href="#contact" class="nav__link" data-page="contact">Contact</a>
+            </div>
+
+            <div class="nav__actions">
+                <button class="btn btn--ghost nav__lang-toggle" id="langToggle" aria-label="Toggle language" aria-pressed="false">
+                    <span class="lang-current" data-en="EN" data-hi="हि">EN</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <button class="btn btn--ghost nav__theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <button class="nav__menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <span class="hamburger" aria-hidden="true"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__bg" aria-hidden="true">
+                <div class="hero__particles" id="heroParticles"></div>
+                <svg class="hero__wave" viewBox="0 0 1440 320" fill="none" aria-hidden="true">
+                    <path fill="currentColor" opacity="0.1" d="M0,160L40,165.3C80,171,160,181,240,186.7C320,192,400,192,480,186.7C560,181,640,171,720,165.3C800,160,880,160,960,165.3C1040,171,1120,181,1200,186.7C1280,192,1360,192,1400,192L1440,192L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"/>
+                </svg>
+            </div>
+            <div class="container hero__content">
+                <div class="hero__text">
+                    <span class="hero__badge" data-i18n="hero.badge">Virtual Chemistry Lab</span>
+                    <h1 class="hero__title" id="hero-title" data-i18n="hero.title">
+                        <span class="hero__title-line">Do real chemistry practicals</span>
+                        <span class="hero__title-line hero__title-line--accent">safely</span>
+                    </h1>
+                    <p class="hero__description" data-i18n="hero.description">Interactive virtual experiments, NCERT-aligned notes, chapter-wise PYQs, AI tutor, and progress tracking — all matched to your CBSE syllabus for Classes 9–12.</p>
+                    <div class="hero__actions">
+                        <a href="#classes" class="btn btn--primary btn--lg" data-i18n="hero.ctaPrimary">Explore Lab</a>
+                        <a href="#demo" class="btn btn--secondary btn--lg" data-i18n="hero.ctaSecondary">Try Interactive Demo</a>
+                    </div>
+                    <div class="hero__stats">
+                        <div class="stat">
+                            <span class="stat__number" data-count="4">0</span>
+                            <span class="stat__label" data-i18n="hero.statClasses">Classes (9-12)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__number" data-count="25">0</span>
+                            <span class="stat__label" data-i18n="hero.statChapters">Chapters</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__number" data-count="150">0</span>
+                            <span class="stat__label" data-i18n="hero.statPracticals">Virtual Practicals</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__number" data-count="500">0</span>
+                            <span class="stat__label" data-i18n="hero.statQuestions">Practice Questions</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="hero__device">
+                        <div class="hero__device-frame">
+                            <div class="hero__device-screen" id="heroScreen">
+                                <div class="hero__demo-placeholder">
+                                    <img class="hero__logo" src="assets/images/logo.png" alt="" width="160" height="160" decoding="async">
+                                    <p class="hero__logo-text" data-i18n="hero.badge">Virtual Chemistry Lab</p>
+                                    <span class="hero__logo-sub" data-i18n="hero.tagline">Do real practicals safely</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero__device-reflection" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features" aria-labelledby="features-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag" data-i18n="features.tag">All Modules</span>
+                    <h2 class="section-header__title" id="features-title" data-i18n="features.title">Everything You Need to Master Chemistry</h2>
+                    <p class="section-header__description" data-i18n="features.description">Comprehensive modules covering the complete CBSE curriculum with interactive tools for deep learning</p>
+                </header>
+
+                <div class="features__grid" id="featuresGrid">
+                    <!-- Features will be rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Classes Section -->
+        <section class="classes" id="classes" aria-labelledby="classes-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag" data-i18n="classes.tag">Your Syllabus</span>
+                    <h2 class="section-header__title" id="classes-title" data-i18n="classes.title">Choose Your Class</h2>
+                    <p class="section-header__description" data-i18n="classes.description">Official CBSE 2026-27 syllabus with chapter-wise content, practicals, and exam preparation</p>
+                </header>
+
+                <div class="classes__tabs" role="tablist" aria-label="Board selection">
+                    <button class="classes__tab" role="tab" aria-selected="true" aria-controls="panel-cbse" id="tab-cbse" data-board="cbse">CBSE</button>
+                    <button class="classes__tab" role="tab" aria-selected="false" aria-controls="panel-up" id="tab-up" data-board="up" disabled>UP Board</button>
+                    <button class="classes__tab" role="tab" aria-selected="false" aria-controls="panel-rajasthan" id="tab-rajasthan" data-board="rajasthan" disabled>Rajasthan</button>
+                    <button class="classes__tab" role="tab" aria-selected="false" aria-controls="panel-haryana" id="tab-haryana" data-board="haryana" disabled>Haryana</button>
+                    <button class="classes__tab" role="tab" aria-selected="false" aria-controls="panel-cisce" id="tab-cisce" data-board="cisce" disabled>CISCE</button>
+                    <button class="classes__tab" role="tab" aria-selected="false" aria-controls="panel-punjab" id="tab-punjab" data-board="punjab" disabled>Punjab</button>
+                    <button class="classes__tab" role="tab" aria-selected="false" aria-controls="panel-uttarakhand" id="tab-uttarakhand" data-board="uttarakhand" disabled>Uttarakhand</button>
+                </div>
+
+                <div class="classes__panels" id="classesPanels">
+                    <!-- Panels rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo Section -->
+        <section class="demo" id="demo" aria-labelledby="demo-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag" data-i18n="demo.tag">Try It Now</span>
+                    <h2 class="section-header__title" id="demo-title" data-i18n="demo.title">Interactive Demo</h2>
+                    <p class="section-header__description" data-i18n="demo.description">Experience the virtual lab — select a practical and run the simulation</p>
+                </header>
+
+                <div class="demo__layout">
+                    <div class="demo__sidebar">
+                        <div class="demo__search">
+                            <label for="demoSearch" class="visually-hidden" data-i18n="demo.searchLabel">Search practicals</label>
+                            <input type="search" id="demoSearch" class="demo__search-input" placeholder="Search practicals..." aria-label="Search practicals">
+                            <svg class="demo__search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                        </div>
+                        <div class="demo__filters">
+                            <label class="demo__filter-group">
+                                <span class="demo__filter-label" data-i18n="demo.filterClass">Class</span>
+                                <select id="demoFilterClass" class="demo__filter-select" aria-label="Filter by class">
+                                    <option value="all" data-i18n="demo.allClasses">All Classes</option>
+                                    <option value="9">Class 9</option>
+                                    <option value="10" selected>Class 10</option>
+                                    <option value="11">Class 11</option>
+                                    <option value="12">Class 12</option>
+                                </select>
+                            </label>
+                            <label class="demo__filter-group">
+                                <span class="demo__filter-label" data-i18n="demo.filterChapter">Chapter</span>
+                                <select id="demoFilterChapter" class="demo__filter-select" aria-label="Filter by chapter">
+                                    <option value="all" data-i18n="demo.allChapters">All Chapters</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="demo__practical-list" id="demoPracticalList" role="listbox" aria-label="Available practicals">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <div class="demo__main">
+                        <div class="demo__viewer" id="demoViewer">
+                            <div class="demo__placeholder">
+                                <svg class="demo__placeholder-icon" viewBox="0 0 100 100" aria-hidden="true">
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="3"/>
+                                    <path d="M50 20V50L70 65" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                                <h3 class="demo__placeholder-title" data-i18n="demo.selectPractical">Select a Practical</h3>
+                                <p class="demo__placeholder-text" data-i18n="demo.selectPracticalHint">Choose a practical from the list to start the interactive simulation</p>
+                                <div class="demo__placeholder-features">
+                                    <span class="demo__feature-tag" data-i18n="demo.featureDragDrop">Drag & Drop Chemicals</span>
+                                    <span class="demo__feature-tag" data-i18n="demo.featureRealTime">Real-time Observations</span>
+                                    <span class="demo__feature-tag" data-i18n="demo.featureSmartWarning">Smart Warnings</span>
+                                    <span class="demo__feature-tag" data-i18n="demo.featureFocusMode">Focus Mode Timer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Preview Section -->
+        <section class="dashboard-preview" id="dashboard" aria-labelledby="dashboard-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag" data-i18n="dashboard.tag">Student Dashboard</span>
+                    <h2 class="section-header__title" id="dashboard-title" data-i18n="dashboard.title">Track Your Progress</h2>
+                    <p class="section-header__description" data-i18n="dashboard.description">Personalized study path with progress tracking, revision queue, and focus sessions</p>
+                </header>
+
+                <div class="dashboard-preview__grid">
+                    <article class="dashboard-card">
+                        <div class="dashboard-card__header">
+                            <h3 class="dashboard-card__title" data-i18n="dashboard.studyPath">Study Path</h3>
+                            <span class="dashboard-card__badge" data-i18n="dashboard.guided">Guided</span>
+                        </div>
+                        <div class="dashboard-card__content">
+                            <ul class="study-path" role="list">
+                                <li class="study-path__item study-path__item--active">
+                                    <span class="study-path__icon" aria-hidden="true">📖</span>
+                                    <span class="study-path__label" data-i18n="dashboard.learn">Learn</span>
+                                    <span class="study-path__desc" data-i18n="dashboard.learnDesc">Chapter notes & concepts</span>
+                                </li>
+                                <li class="study-path__item">
+                                    <span class="study-path__icon" aria-hidden="true">📝</span>
+                                    <span class="study-path__label" data-i18n="dashboard.notes">My Notes</span>
+                                    <span class="study-path__desc" data-i18n="dashboard.notesDesc">Personal notes & bookmarks</span>
+                                </li>
+                                <li class="study-path__item">
+                                    <span class="study-path__icon" aria-hidden="true">❓</span>
+                                    <span class="study-path__label" data-i18n="dashboard.practice">Practice</span>
+                                    <span class="study-path__desc" data-i18n="dashboard.practiceDesc">MCQs & question bank</span>
+                                </li>
+                                <li class="study-path__item">
+                                    <span class="study-path__icon" aria-hidden="true">🧪</span>
+                                    <span class="study-path__label" data-i18n="dashboard.lab">Lab</span>
+                                    <span class="study-path__desc" data-i18n="dashboard.labDesc">Virtual practicals</span>
+                                </li>
+                                <li class="study-path__item">
+                                    <span class="study-path__icon" aria-hidden="true">🔄</span>
+                                    <span class="study-path__label" data-i18n="dashboard.revise">Revise</span>
+                                    <span class="study-path__desc" data-i18n="dashboard.reviseDesc">Revision queue & PYQs</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <div class="dashboard-card__header">
+                            <h3 class="dashboard-card__title" data-i18n="dashboard.progress">Progress Overview</h3>
+                            <span class="dashboard-card__badge" data-i18n="dashboard.class10">Class 10</span>
+                        </div>
+                        <div class="dashboard-card__content">
+                            <div class="progress-overview">
+                                <div class="progress-ring" role="img" aria-label="Overall progress 65%">
+                                    <svg width="120" height="120" viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-line)" stroke-width="8"/>
+                                        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-primary)" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="110" stroke-linecap="round" class="progress-ring__circle" style="transform: rotate(-90deg); transform-origin: 60px 60px;"/>
+                                    </svg>
+                                    <span class="progress-ring__value">65%</span>
+                                </div>
+                                <div class="progress-stats">
+                                    <div class="progress-stat">
+                                        <span class="progress-stat__value">4</span>
+                                        <span class="progress-stat__label" data-i18n="dashboard.chaptersDone">Chapters Done</span>
+                                    </div>
+                                    <div class="progress-stat">
+                                        <span class="progress-stat__value">28</span>
+                                        <span class="progress-stat__label" data-i18n="dashboard.topicsDone">Topics Done</span>
+                                    </div>
+                                    <div class="progress-stat">
+                                        <span class="progress-stat__value">12</span>
+                                        <span class="progress-stat__label" data-i18n="dashboard.practicalsDone">Practicals Done</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <div class="dashboard-card__header">
+                            <h3 class="dashboard-card__title" data-i18n="dashboard.recent">Recently Studied</h3>
+                        </div>
+                        <div class="dashboard-card__content">
+                            <ul class="recent-list" role="list">
+                                <li class="recent-item">
+                                    <div class="recent-item__icon" style="background: var(--color-primary-soft); color: var(--color-primary);" aria-hidden="true">🧪</div>
+                                    <div class="recent-item__content">
+                                        <span class="recent-item__chapter" data-i18n="recent.ch1">Ch 1: Chemical Reactions</span>
+                                        <span class="recent-item__topic" data-i18n="recent.t1">Types of Chemical Reactions</span>
+                                    </div>
+                                    <span class="recent-item__time" data-i18n="recent.today">Today</span>
+                                </li>
+                                <li class="recent-item">
+                                    <div class="recent-item__icon" style="background: var(--color-secondary-soft); color: var(--color-secondary);" aria-hidden="true">⚗️</div>
+                                    <div class="recent-item__content">
+                                        <span class="recent-item__chapter" data-i18n="recent.ch2">Ch 2: Acids, Bases & Salts</span>
+                                        <span class="recent-item__topic" data-i18n="recent.t2">pH Scale & Indicators</span>
+                                    </div>
+                                    <span class="recent-item__time" data-i18n="recent.yesterday">Yesterday</span>
+                                </li>
+                                <li class="recent-item">
+                                    <div class="recent-item__icon" style="background: var(--color-success-soft); color: var(--color-success);" aria-hidden="true">📊</div>
+                                    <div class="recent-item__content">
+                                        <span class="recent-item__chapter" data-i18n="recent.ch1">Ch 1: Chemical Reactions</span>
+                                        <span class="recent-item__topic" data-i18n="recent.t3">Balancing Equations</span>
+                                    </div>
+                                    <span class="recent-item__time" data-i18n="recent.2days">2 days ago</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <div class="dashboard-card__header">
+                            <h3 class="dashboard-card__title" data-i18n="dashboard.focus">Focus Mode</h3>
+                        </div>
+                        <div class="dashboard-card__content">
+                            <div class="focus-preview">
+                                <div class="focus-preview__timer" role="timer" aria-live="polite" aria-label="Focus timer 25:00">
+                                    <span class="focus-preview__time">25:00</span>
+                                    <span class="focus-preview__label" data-i18n="dashboard.focusSession">Focus Session</span>
+                                </div>
+                                <div class="focus-preview__progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Session progress">
+                                    <div class="focus-preview__bar" style="width: 0%"></div>
+                                </div>
+                                <div class="focus-preview__stats">
+                                    <span class="focus-preview__stat">
+                                        <span class="focus-preview__stat-value">45</span>
+                                        <span class="focus-preview__stat-label" data-i18n="dashboard.minToday">min today</span>
+                                    </span>
+                                    <span class="focus-preview__stat">
+                                        <span class="focus-preview__stat-value">7</span>
+                                        <span class="focus-preview__stat-label" data-i18n="dashboard.dayStreak">day streak</span>
+                                    </span>
+                                    <span class="focus-preview__stat">
+                                        <span class="focus-preview__stat-value">12</span>
+                                        <span class="focus-preview__stat-label" data-i18n="dashboard.sessionsDone">sessions</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag" data-i18n="about.tag">About</span>
+                    <h2 class="section-header__title" id="about-title" data-i18n="about.title">Built for Real Learning</h2>
+                    <p class="section-header__description" data-i18n="about.description">Every piece of content is verified against NCERT textbooks and official CBSE curriculum</p>
+                </header>
+
+                <div class="about__grid">
+                    <article class="about__card">
+                        <div class="about__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+                                <path d="M24 14V34M14 24H34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="about__title" data-i18n="about.verified.title">Source-Verified Content</h3>
+                        <p class="about__text" data-i18n="about.verified.desc">All notes, questions, and practical procedures are written from NCERT textbooks and checked against official CBSE 2026-27 curriculum documents.</p>
+                    </article>
+
+                    <article class="about__card">
+                        <div class="about__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <rect x="6" y="12" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="M6 20H42M16 12V8M32 12V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="28" r="4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3 class="about__title" data-i18n="about.offline.title">Works Offline</h3>
+                        <p class="about__text" data-i18n="about.offline.desc">All content is stored locally on your device. No account needed, no personal data collected. Your progress stays private.</p>
+                    </article>
+
+                    <article class="about__card">
+                        <div class="about__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M24 4L6 14V34L24 44L42 34V14L24 4Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M24 14V34M14 24H34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="about__title" data-i18n="about.bilingual.title">Bilingual (English & Hindi)</h3>
+                        <p class="about__text" data-i18n="about.bilingual.desc">Complete UI and content in both languages. Switch instantly — search works in both languages too.</p>
+                    </article>
+
+                    <article class="about__card">
+                        <div class="about__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+                                <path d="M24 14C24 14 14 14 14 24C14 34 24 34 24 34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="24" r="4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3 class="about__title" data-i18n="about.ai.title">AI Tutor Integration</h3>
+                        <p class="about__text" data-i18n="about.ai.desc">Optional AI tutor for explanations, step-by-step solutions, and practice quizzes. Clearly labeled as AI-generated — verified content shown separately.</p>
+                    </article>
+
+                    <article class="about__card">
+                        <div class="about__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <rect x="8" y="8" width="32" height="32" rx="6" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 20H32M16 28H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="36" cy="12" r="6" stroke="currentColor" stroke-width="2"/>
+                                <path d="M38 10L40 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="about__title" data-i18n="about.practical.title">Real Lab Preparation</h3>
+                        <p class="about__text" data-i18n="about.practical.desc">Virtual simulations match actual school lab procedures — chemicals, apparatus, observations, and safety notes. Prepares you for real practical exams.</p>
+                    </article>
+
+                    <article class="about__card">
+                        <div class="about__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M14 34L24 14L34 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M18 26H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="34" r="4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3 class="about__title" data-i18n="about.exam.title">Exam-Focused</h3>
+                        <p class="about__text" data-i18n="about.exam.desc">Chapter weightage, PYQs from official papers (2019-2024), importance ratings, and model answers with marking scheme references.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / CTA Section -->
+        <section class="cta" id="contact" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta__card">
+                    <div class="cta__content">
+                        <h2 class="cta__title" id="cta-title" data-i18n="cta.title">Ready to Start Learning?</h2>
+                        <p class="cta__description" data-i18n="cta.description">Download the Virtual Chemistry Lab app and access all features offline. Available for Android.</p>
+                        <div class="cta__actions">
+                            <a href="#" class="btn btn--primary btn--lg" data-i18n="cta.download">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                                </svg>
+                                Download for Android
+                            </a>
+                            <a href="https://github.com" class="btn btn--outline btn--lg" target="_blank" rel="noopener" data-i18n="cta.github">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cta__visual" aria-hidden="true">
+                        <div class="cta__phone">
+                            <div class="cta__phone-screen">
+                                <div class="cta__phone-content">
+                                    <div class="cta__phone-header">
+                                        <span class="cta__phone-dot"></span>
+                                        <span class="cta__phone-dot"></span>
+                                        <span class="cta__phone-dot"></span>
+                                    </div>
+                                    <div class="cta__phone-app">
+                                        <img class="cta__phone-logo" src="assets/images/logo.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+                                        <p class="cta__phone-tagline" data-i18n="hero.tagline">Do real practicals safely</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a href="landing.html" class="footer__logo" aria-label="Virtual Chemistry Lab - Home">
+                        <img class="footer__logo-icon" src="assets/images/logo.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+                        <span class="footer__logo-text">Virtual Chemistry Lab</span>
+                    </a>
+                    <p class="footer__tagline" data-i18n="footer.tagline">Interactive chemistry learning for CBSE Classes 9–12. Virtual experiments, verified notes, and exam preparation.</p>
+                    <div class="footer__social">
+                        <a href="#" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Twitter" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Email" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="footer__nav" aria-label="Footer navigation">
+                    <div class="footer__nav-group">
+                        <h4 class="footer__nav-title" data-i18n="footer.navApp">App</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#features" data-i18n="footer.features">Features</a></li>
+                            <li><a href="#classes" data-i18n="footer.classes">Classes</a></li>
+                            <li><a href="whatif.html" data-i18n="footer.whatif">WhatIf Sandbox</a></li>
+                            <li><a href="#dashboard" data-i18n="footer.dashboard">Dashboard</a></li>
+                            <li><a href="#demo" data-i18n="footer.demo">Interactive Demo</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-group">
+                        <h4 class="footer__nav-title" data-i18n="footer.navContent">Content</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#" data-i18n="footer.notes">Chemistry Notes</a></li>
+                            <li><a href="#" data-i18n="footer.reactions">Chemical Reactions</a></li>
+                            <li><a href="#" data-i18n="footer.formulas">Important Formulas</a></li>
+                            <li><a href="#" data-i18n="footer.pyqs">Previous Year Questions</a></li>
+                            <li><a href="#" data-i18n="footer.practicals">Virtual Practicals</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-group">
+                        <h4 class="footer__nav-title" data-i18n="footer.navSupport">Support</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#" data-i18n="footer.faq">FAQ</a></li>
+                            <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+                            <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+                            <li><a href="#contact" data-i18n="footer.contact">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-group">
+                        <h4 class="footer__nav-title" data-i18n="footer.navLegal">Legal</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#" data-i18n="footer.disclaimer">Disclaimer</a></li>
+                            <li><a href="#" data-i18n="footer.sources">Content Sources</a></li>
+                            <li><a href="#" data-i18n="footer.license">License</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright" data-i18n="footer.copyright">© 2025 Virtual Chemistry Lab. All content verified from NCERT & official CBSE curriculum.</p>
+                <p class="footer__disclaimer" data-i18n="footer.disclaimerText">This is a demo website. The actual app is available for Android download. Virtual simulations supplement but do not replace real laboratory work under teacher supervision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="practicalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal__overlay" data-close-modal></div>
+        <div class="modal__container">
+            <header class="modal__header">
+                <h2 class="modal__title" id="modalTitle"></h2>
+                <button class="modal__close" aria-label="Close modal" data-close-modal>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </header>
+            <div class="modal__body" id="modalBody">
+                <!-- Practical guide content rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle" hidden>
+        <div class="modal__overlay" data-close-quiz></div>
+        <div class="modal__container modal__container--lg">
+            <header class="modal__header">
+                <h2 class="modal__title" id="quizModalTitle"></h2>
+                <button class="modal__close" aria-label="Close quiz" data-close-quiz>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </header>
+            <div class="modal__body" id="quizModalBody">
+                <!-- Quiz content rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-label="Notifications"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

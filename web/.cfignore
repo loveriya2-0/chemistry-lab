@@ -1,0 +1,4 @@
+.wrangler
+*.log
+README.md
+wrangler.jsonc
