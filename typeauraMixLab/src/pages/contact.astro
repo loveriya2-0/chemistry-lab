@@ -1,0 +1,215 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const description =
+  'Contact Virtual Chemistry Lab: report a content error, suggest an experiment, ask about Premium or raise a privacy question.';
+
+const guides = [
+  {
+    icon: 'bug',
+    title: 'Report a content issue',
+    text: 'Wrong observation, unbalanced equation, missing practical or a question tagged to the wrong chapter. Include board, class and chapter.',
+    subject: 'Content correction',
+    tone: 'tile--orange',
+  },
+  {
+    icon: 'lightbulb',
+    title: 'Suggest an experiment',
+    text: 'Tell us which practical your school actually does and why it would help. We prioritise by board and class demand.',
+    subject: 'Experiment suggestion',
+    tone: 'tile--blue',
+  },
+  {
+    icon: 'gplay',
+    title: 'Premium or purchase help',
+    text: 'Include the Google Play order ID and the Google account used, so we can check the entitlement. Never send card details.',
+    subject: 'Premium support',
+    tone: 'tile--purple',
+  },
+];
+---
+
+<Layout title="Contact — tell us what to fix" description={description}>
+  <section class="page-hero page-hero--left">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <Icon name="arrow-right" />
+        <span aria-current="page">Contact</span>
+      </nav>
+      <p class="eyebrow">Contact</p>
+      <h1>Found something wrong?<br /><span class="gradient-text">Tell us.</span></h1>
+      <p class="lede">
+        Content corrections, experiment requests, Premium trouble or a privacy
+        question — all of it reaches the same inbox. Specific reports get fixed
+        faster.
+      </p>
+    </div>
+  </section>
+
+  <div class="container contact-grid">
+    <div>
+      <section class="contact-form">
+        <h2>Write to us</h2>
+        <p>This form opens your email app with the details filled in. Nothing is stored by this website.</p>
+
+        <form id="contactForm" data-email={site.email}>
+          <div class="field">
+            <label for="topic">What is this about?</label>
+            <select id="topic" name="topic">
+              <option value="Content correction">A content correction</option>
+              <option value="Experiment suggestion">An experiment or feature suggestion</option>
+              <option value="Premium support">Premium or purchase support</option>
+              <option value="Privacy question">A privacy question</option>
+              <option value="Feedback">General feedback</option>
+              <option value="Partnership">School or partnership enquiry</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="board">Board</label>
+              <select id="board" name="board">
+                <option value="CBSE">CBSE</option>
+                <option value="UP Board">UP Board</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="CISCE">CISCE</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Other / not listed">Other / not listed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="klass">Class</label>
+              <select id="klass" name="klass">
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+                <option value="Teacher / other">Teacher / other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="details">Details</label>
+            <textarea
+              id="details"
+              name="details"
+              required
+              placeholder="For a content issue: chapter, practical or question, and what looks wrong. For a purchase: the Play order ID."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="reply">Your email <span style="color:var(--text3);font-weight:400">(optional, so we can reply)</span></label>
+            <input id="reply" name="reply" type="email" autocomplete="email" placeholder="you@example.com" />
+          </div>
+
+          <button type="submit" class="btn-primary btn-block">
+            <Icon name="mail" /> Open email with these details
+          </button>
+          <p class="form-hint">
+            Prefer to write directly? Email{' '}
+            <a href={`mailto:${site.email}`} style="color:var(--accent-light)">{site.email}</a>
+            {' '}from any device. We usually reply within a few working days.
+          </p>
+        </form>
+      </section>
+
+      <div class="contact-card" style="margin-top:14px">
+        <h3><span class="tile tile--blue" style="width:30px;height:30px;font-size:15px;border-radius:8px"><Icon name="refresh" /></span>What happens after you send</h3>
+        <ol class="contact-steps">
+          <li><span>1</span><p>We check the report against the official syllabus, textbook or prescribed practical list.</p></li>
+          <li><span>2</span><p>If something is wrong, we reply with the correction or ask for the screenshot we need.</p></li>
+          <li><span>3</span><p>The fix is published in the content library and, where relevant, ships in the next app update.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <aside class="contact-side">
+      {guides.map((guide) => (
+        <div class="contact-card">
+          <h3><span class:list={['tile', guide.tone]} style="width:30px;height:30px;font-size:15px;border-radius:8px"><Icon name={guide.icon} /></span>{guide.title}</h3>
+          <p>{guide.text}</p>
+          <a class="contact-email" href={`mailto:${site.email}?subject=${encodeURIComponent(guide.subject)}`}>
+            <Icon name="arrow-right" /> Email about this
+          </a>
+        </div>
+      ))}
+
+      <div class="contact-card">
+        <h3><span class="tile tile--green" style="width:30px;height:30px;font-size:15px;border-radius:8px"><Icon name="shield-check" /></span>Privacy requests</h3>
+        <p>
+          For data deletion or a privacy question, read the
+          <a href="/privacy" style="color:var(--accent-light)">privacy policy</a> first,
+          then email with “Privacy” in the subject.
+        </p>
+        <a class="contact-email" href={`mailto:${site.email}?subject=Privacy%20question`}>
+          <Icon name="mail" /> {site.email}
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <h3><span class="tile tile--cyan" style="width:30px;height:30px;font-size:15px;border-radius:8px"><Icon name="clock" /></span>Before you write</h3>
+        <p>
+          Check the <a href="/#faq" style="color:var(--accent-light)">FAQ</a> — boards,
+          offline use, Premium restore and the AI tutor are covered there. For an
+          experiment, the full guide is already on
+          <a href="/labs" style="color:var(--accent-light)">the labs page</a>.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band" style="margin-top:0">
+        <h2>The fastest fix starts with a good report.</h2>
+        <p>Board, class, chapter, and a screenshot if you have one. That is enough for us to check the source.</p>
+        <div class="cta-actions">
+          <a href={`mailto:${site.email}?subject=Content%20correction`} class="btn-primary btn-lg">
+            <Icon name="mail" /> Email a correction
+          </a>
+          <a href="/about#content" class="btn-secondary btn-lg">How content is reviewed</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contactForm') as HTMLFormElement | null;
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const email = form.dataset.email ?? 'anshulsain881@gmail.com';
+      const topic = (document.getElementById('topic') as HTMLSelectElement).value;
+      const board = (document.getElementById('board') as HTMLSelectElement).value;
+      const klass = (document.getElementById('klass') as HTMLSelectElement).value;
+      const details = (document.getElementById('details') as HTMLTextAreaElement).value.trim();
+      const reply = (document.getElementById('reply') as HTMLInputElement).value.trim();
+
+      const bodyLines = [
+        `Board: ${board}`,
+        `Class: ${klass}`,
+        '',
+        details,
+        '',
+        '—',
+        reply ? `Reply to: ${reply}` : 'Sent from the Virtual Chemistry Lab website',
+        `App: Virtual Chemistry Lab · Android`,
+      ];
+
+      const href =
+        `mailto:${email}` +
+        `?subject=${encodeURIComponent(`[${topic}] Virtual Chemistry Lab`)}` +
+        `&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+
+      window.location.href = href;
+    });
+  </script>
+</Layout>

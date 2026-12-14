@@ -1,0 +1,14 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+  size?: string;
+}
+
+const { name, class: className = '', size } = Astro.props;
+const style = size ? `font-size:${size}` : undefined;
+---
+
+<svg class:list={['icon', className]} style={style} aria-hidden="true" focusable="false">
+  <use href={`#i-${name}`} />
+</svg>

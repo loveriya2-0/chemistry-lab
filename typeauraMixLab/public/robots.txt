@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Update the host when the production domain is final.

@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const year = site.year;
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="nav-logo" href="/" aria-label={`${site.name} home`}>
+          <span class="logo-mark"><Icon name="flask" /></span>
+          <span class="logo-text">Chemistry Lab<small>VIRTUAL · 9–12</small></span>
+        </a>
+        <p>
+          An interactive chemistry bench for Indian students. Run practicals,
+          revise with the syllabus and prepare for the lab you are about to enter.
+        </p>
+        <a href={site.playUrl} class="btn-secondary btn-sm" target="_blank" rel="noopener">
+          <Icon name="gplay" /> Get it on Google Play
+        </a>
+      </div>
+
+      <nav class="footer-col" aria-label="Product">
+        <p class="footer-h">Product</p>
+        <a href="/#virtual-lab">Virtual lab</a>
+        <a href="/#learn">Learn</a>
+        <a href="/#ai-tutor">AI tutor</a>
+        <a href="/#boards">Boards</a>
+        <a href="/labs">Experiment library</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Support">
+        <p class="footer-h">Support</p>
+        <a href="/#install">How to install</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/contact">Contact</a>
+        <a href={`mailto:${site.email}?subject=Virtual%20Chemistry%20Lab%20feedback`}>Give feedback</a>
+        <a href={`mailto:${site.email}?subject=Content%20correction`}>Report a content issue</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Legal">
+        <p class="footer-h">Legal</p>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/privacy#rights">Your data</a>
+        <a href="/privacy#ai">AI &amp; content</a>
+        <a href="/about">About us</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.name} · v{site.version} · Built in India</p>
+      <p class="footer-privacy">
+        <Icon name="shield-check" />
+        Your notes and progress stay on your device. No account, no ads.
+      </p>
+    </div>
+  </div>
+</footer>

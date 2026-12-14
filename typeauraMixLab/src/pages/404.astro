@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<Layout title="Page not found" description="That page is not on this bench. Head back to the experiment library.">
+  <section class="notfound">
+    <div class="container">
+      <p class="eyebrow">404 · Flask not found</p>
+      <h1>This beaker is empty.</h1>
+      <p>
+        The page you were looking for has been moved, spilled or never existed.
+        The experiment library is a good place to start again.
+      </p>
+      <div class="hero-cta" style="justify-content:center">
+        <a href="/labs" class="btn-primary btn-lg">
+          <Icon name="flask" /> Browse experiments
+        </a>
+        <a href="/" class="btn-secondary btn-lg">
+          <Icon name="arrow-left" /> Back home
+        </a>
+      </div>
+      <p style="margin-top:24px;font-size:13.5px;color:var(--text3)">
+        Looking for the app? <a href={site.playUrl} target="_blank" rel="noopener" style="color:var(--accent-light)">Get it on Google Play</a>
+      </p>
+    </div>
+  </section>
+</Layout>

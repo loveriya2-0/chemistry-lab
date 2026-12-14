@@ -1,0 +1,319 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import Beaker from '../../components/Beaker.astro';
+import { site } from '../../data/site';
+import labExtras from '../../data/lab-extras';
+import labsData from '../../data/labs.json';
+
+type Lab = {
+  slug: string;
+  title: string;
+  category: string;
+  categoryLabel: string;
+  kind: string;
+  aim: string;
+  equation: string;
+  tags: string[];
+  palette: {
+    liquid: string;
+    liquidTop: string;
+    accent: string;
+    bubbles?: boolean;
+    precipitate?: boolean;
+    smoke?: boolean;
+    sunlight?: boolean;
+    mirror?: boolean;
+  };
+  requirementsTitle: string;
+  requirements: string[];
+  products: string[];
+  steps: { instruction: string; observation: string }[];
+  result: string;
+  explanation: string;
+  examPoint: string;
+  realLife: string;
+  safety: string[];
+  limits: string[];
+  viva: { question: string; answer: string }[];
+  source: string;
+  review: string;
+};
+
+const labs = labsData as Lab[];
+
+export function getStaticPaths() {
+  return (labsData as Lab[]).map((lab) => ({ params: { slug: lab.slug }, props: { lab } }));
+}
+
+const { lab } = Astro.props as { lab: Lab };
+const index = labs.findIndex((item) => item.slug === lab.slug);
+const previous = index > 0 ? labs[index - 1] : undefined;
+const next = index < labs.length - 1 ? labs[index + 1] : undefined;
+const related = labs.filter((item) => item.category === lab.category && item.slug !== lab.slug).slice(0, 2);
+
+const extras = labExtras[lab.slug];
+const safety = lab.safety.length ? lab.safety : (extras?.safety ?? []);
+const limits = lab.limits.length ? lab.limits : (extras?.limits ?? []);
+const viva = lab.viva.length ? lab.viva : (extras?.viva ?? []);
+
+const isGuide = lab.category === 'titration' || lab.category === 'preparation';
+const description = `${lab.aim} ${lab.equation}`.slice(0, 158);
+---
+
+<Layout title={`${lab.title} — virtual lab`} description={description}>
+  <section class="lab-detail-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/labs">Experiment library</a>
+        <Icon name="arrow-right" />
+        <span aria-current="page">{lab.title}</span>
+      </nav>
+
+      <div class="lab-detail-grid">
+        <div class="lab-detail-copy">
+          <div class="lab-detail-meta">
+            <span class="meta-accent">{lab.categoryLabel}</span>
+            <span class="meta-green"><Icon name="shield-check" /> Source-checked</span>
+            <span><Icon name="book-open" /> {lab.source.split(' · ')[0]}</span>
+          </div>
+
+          <h1 class="lab-detail-title">{lab.title}</h1>
+          <p class="lede">{lab.aim}</p>
+
+          <div class="equation-card">
+            <Icon name="atom" />
+            <div>
+              <small>Balanced equation</small>
+              <code>{lab.equation}</code>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
+              <Icon name="play" /> Try it in the app
+            </a>
+            <a href="/labs" class="btn-secondary btn-lg">
+              All experiments <Icon name="arrow-right" />
+            </a>
+          </div>
+        </div>
+
+        <div class="lab-visual-card reveal">
+          <Beaker
+            liquid={lab.palette.liquid}
+            liquidTop={lab.palette.liquidTop}
+            accent={lab.palette.accent}
+            precipitate={lab.palette.precipitate}
+            bubbles={lab.palette.bubbles}
+            smoke={lab.palette.smoke}
+            sunlight={lab.palette.sunlight}
+            mirror={lab.palette.mirror}
+            label={`Beaker simulation for ${lab.title}`}
+          />
+          <div class="beaker-float beaker-float--a">
+            <Icon name="flask" /> <span><strong>{lab.steps.length}</strong> checked steps</span>
+          </div>
+          <div class="beaker-float beaker-float--b">
+            <Icon name="circle-check" /> <span>Observation <strong>saved</strong></span>
+          </div>
+          <div class="lab-visual-foot">
+            <span><Icon name="shield-check" /> {lab.source}</span>
+            <span>{isGuide ? 'Practical guide' : 'Reaction lab'}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container lab-detail-body">
+    <div class="lab-detail-content">
+      <div class="lab-main">
+        <section class="detail-block">
+          <h2>What you will do</h2>
+          <ol class="step-list">
+            {lab.steps.map((step, stepIndex) => (
+              <li class="step-row">
+                <span class="step-index">{stepIndex + 1}</span>
+                <div>
+                  <p class="step-text">{step.instruction}</p>
+                  {step.observation && (
+                    <p class="step-observation"><Icon name="sparkles" /> {step.observation}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="detail-block">
+          <h2>{lab.explanation ? "What's happening" : 'Expected result'}</h2>
+          <p>{lab.result}</p>
+          {lab.explanation && <p>{lab.explanation}</p>}
+          {lab.examPoint && (
+            <div class="note-card" style="margin-top:20px">
+              <h3><Icon name="target" /> Exam point</h3>
+              <p>{lab.examPoint}</p>
+            </div>
+          )}
+        </section>
+
+        {(lab.products.length > 0 || lab.explanation) && (
+          <section class="detail-block">
+            <h2>Reactants and products</h2>
+            <div class="insight-grid">
+              <div class="insight">
+                <Icon name="flask" />
+                <h3>{lab.requirementsTitle}</h3>
+                <ul class="detail-list">
+                  {lab.requirements.slice(0, 4).map((item) => <li><Icon name="check" />{item}</li>)}
+                </ul>
+              </div>
+              <div class="insight">
+                <Icon name="sparkles" />
+                <h3>{lab.products.length ? 'Products' : 'What to watch for'}</h3>
+                <ul class="detail-list">
+                  {(lab.products.length ? lab.products : lab.tags).map((item) => (
+                    <li><Icon name="check" />{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {lab.realLife && (
+          <section class="detail-block">
+            <h2>Where you meet this in real life</h2>
+            <p>{lab.realLife}</p>
+          </section>
+        )}
+
+        {safety.length > 0 && (
+          <section class="detail-block">
+            <h2>Safety in the real lab</h2>
+            <ul class="detail-list detail-list--warn">
+              {safety.map((item) => (
+                <li><Icon name="alert-triangle" />{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {limits.length > 0 && (
+          <section class="detail-block">
+            <h2>Where the simulation simplifies</h2>
+            <p>
+              This is a learning tool, not a replacement for the real apparatus.
+              These are the differences the guide is honest about:
+            </p>
+            <ul class="detail-list" style="margin-top:14px">
+              {limits.map((item) => (
+                <li><Icon name="info" />{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {viva.length > 0 && (
+          <section class="detail-block">
+            <h2>Viva practice</h2>
+            <div class="viva-list">
+              {viva.map((item) => (
+                <details class="viva-item">
+                  <summary>
+                    {item.question}
+                    <span class="faq-chev" aria-hidden="true"><Icon name="chevron-down" /></span>
+                  </summary>
+                  <p class="viva-answer">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <aside class="lab-aside">
+        <div class="aside-card aside-card--cta">
+          <span class="logo-mark" style="width:38px;height:38px;font-size:19px;border-radius:11px">
+            <Icon name="flask" />
+          </span>
+          <h3 style="margin-top:14px">Run this practical in the app</h3>
+          <p style="font-size:13.5px;color:var(--text2);line-height:1.6;margin-bottom:16px">
+            Add the reagents yourself, see the observation and save the attempt to
+            your progress.
+          </p>
+          <a href={site.playUrl} class="btn-primary btn-block" target="_blank" rel="noopener">
+            <Icon name="gplay" /> Get it on Google Play
+          </a>
+        </div>
+
+        <div class="aside-card">
+          <h3>{lab.requirementsTitle}</h3>
+          <ul class="detail-list">
+            {lab.requirements.map((item) => (
+              <li><Icon name="flask" />{item}</li>
+            ))}
+          </ul>
+          <p class="aside-source">
+            <Icon name="shield-check" />
+            <span>{lab.source}</span>
+          </p>
+        </div>
+
+        {related.length > 0 && (
+          <div class="aside-card">
+            <h3>Related experiments</h3>
+            <div class="aside-links">
+              {related.map((item) => (
+                <a class="aside-link" href={`/labs/${item.slug}`}>
+                  {item.title}
+                  <Icon name="arrow-right" />
+                </a>
+              ))}
+              <a class="aside-link" href="/labs">
+                Browse all experiments
+                <Icon name="arrow-right" />
+              </a>
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+
+    {(previous || next) && (
+      <nav class="prevnext" aria-label="More experiments">
+        {previous ? (
+          <a href={`/labs/${previous.slug}`}>
+            <small>Previous experiment</small>
+            <span><Icon name="arrow-left" /> {previous.title}</span>
+          </a>
+        ) : (
+          <span></span>
+        )}
+        {next ? (
+          <a class="next" href={`/labs/${next.slug}`}>
+            <small>Next experiment</small>
+            <span>{next.title} <Icon name="arrow-right" /></span>
+          </a>
+        ) : (
+          <a class="next" href="/labs">
+            <small>Keep exploring</small>
+            <span>All experiments <Icon name="arrow-right" /></span>
+          </a>
+        )}
+      </nav>
+    )}
+
+    <div class="cta-band" style="margin-top:64px">
+      <h2>Better prepared for the real bench.</h2>
+      <p>Read the guide, run the practical, then walk into your school lab knowing what to expect.</p>
+      <div class="cta-actions">
+        <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
+          <Icon name="gplay" /> Get it on Google Play
+        </a>
+        <a href="/labs" class="btn-secondary btn-lg">Browse more experiments</a>
+      </div>
+    </div>
+  </div>
+</Layout>

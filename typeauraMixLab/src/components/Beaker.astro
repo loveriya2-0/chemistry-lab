@@ -1,0 +1,101 @@
+---
+interface Props {
+  liquid: string;
+  liquidTop: string;
+  accent: string;
+  precipitate?: boolean;
+  bubbles?: boolean;
+  smoke?: boolean;
+  sunlight?: boolean;
+  mirror?: boolean;
+  label?: string;
+}
+
+const {
+  liquid,
+  liquidTop,
+  accent,
+  precipitate = false,
+  bubbles = false,
+  smoke = false,
+  sunlight = false,
+  mirror = false,
+  label = 'A beaker of reacting solution',
+} = Astro.props;
+
+const style = `--liquid:${liquid};--liquid-top:${liquidTop};--accent:${accent};`;
+---
+
+<div class="beaker-scene" role="img" aria-label={label}>
+  <div class:list={['beaker', { 'beaker--mirror': mirror }]} style={style}>
+    <div class="beaker-liquid">
+      {bubbles && (
+        <>
+          <span class="beaker-bubble" />
+          <span class="beaker-bubble" />
+          <span class="beaker-bubble" />
+        </>
+      )}
+      {precipitate && <span class="beaker-sediment" />}
+    </div>
+  </div>
+  {smoke && (
+    <div class="beaker-smoke" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  )}
+  {sunlight && <span class="beaker-sunbeam" aria-hidden="true"></span>}
+</div>
+
+<style>
+  .beaker-smoke {
+    position: absolute;
+    left: 50%;
+    top: 52px;
+    width: 60px;
+    height: 90px;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .beaker-smoke span {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    filter: blur(4px);
+    animation: drift 4.2s ease-out infinite;
+  }
+  .beaker-smoke span:nth-child(2) {
+    left: 36px;
+    width: 18px;
+    height: 18px;
+    animation-delay: 1.4s;
+  }
+  .beaker-smoke span:nth-child(3) {
+    left: 8px;
+    width: 10px;
+    height: 10px;
+    animation-delay: 2.7s;
+  }
+  @keyframes drift {
+    0% { transform: translateY(0) scale(0.7); opacity: 0; }
+    30% { opacity: 0.5; }
+    100% { transform: translateY(-72px) scale(1.5); opacity: 0; }
+  }
+  .beaker-sunbeam {
+    position: absolute;
+    top: 0;
+    right: 12%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.35), transparent 68%);
+    filter: blur(8px);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beaker-smoke span { animation: none; opacity: 0.3; }
+  }
+</style>

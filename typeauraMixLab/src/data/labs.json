@@ -1,0 +1,810 @@
+[
+  {
+    "slug": "rx-lead-iodide",
+    "sourceId": "rx-lead-iodide",
+    "title": "Lead nitrate and potassium iodide",
+    "category": "reaction",
+    "categoryLabel": "Precipitation",
+    "kind": "Double displacement (precipitation) reaction",
+    "aim": "To observe the reaction between lead nitrate and potassium iodide solutions.",
+    "equation": "Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)",
+    "tags": [
+      "Double displacement",
+      "Precipitation"
+    ],
+    "palette": {
+      "liquid": "#F2D21B",
+      "liquidTop": "#F7EBA0",
+      "accent": "#F2D21B",
+      "bubbles": false,
+      "precipitate": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "Lead nitrate, Pb(NO₃)₂",
+      "Potassium iodide, KI"
+    ],
+    "products": [
+      "Lead iodide, PbI₂ (yellow precipitate)",
+      "Potassium nitrate, KNO₃"
+    ],
+    "steps": [
+      {
+        "instruction": "Pour lead nitrate solution into the beaker",
+        "observation": "A clear, colourless solution."
+      },
+      {
+        "instruction": "Add potassium iodide solution",
+        "observation": "A bright yellow precipitate forms!"
+      }
+    ],
+    "result": "The solutions exchanged ions and insoluble lead iodide separated as a yellow precipitate; potassium nitrate stayed dissolved.",
+    "explanation": "Two compounds exchanged ions (double displacement); lead iodide is insoluble in water, so it precipitates.",
+    "examPoint": "State the colour of the precipitate (yellow, lead iodide) and write the balanced equation with 2KI and 2KNO₃.",
+    "realLife": "Precipitation reactions are used to remove impurities from water and to test for ions in the laboratory.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 10 · 1.2.4, Activity 1.2",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "acid_base_titration",
+    "sourceId": "acid_base_titration",
+    "title": "Acid–base titration",
+    "category": "titration",
+    "categoryLabel": "Acid–base titration",
+    "kind": "Acid–base titration",
+    "aim": "To find the concentration of a sodium hydroxide solution by titrating it against a hydrochloric acid solution of known concentration, using phenolphthalein as the indicator.",
+    "equation": "NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l)",
+    "tags": [
+      "Titration",
+      "Phenolphthalein"
+    ],
+    "palette": {
+      "liquid": "#F9A8D4",
+      "liquidTop": "#FBCFE8",
+      "accent": "#F472B6"
+    },
+    "requirementsTitle": "Chemicals",
+    "requirements": [
+      "Dilute hydrochloric acid of known concentration (HCl) — About 50 mL of 0.1 M solution",
+      "Dilute sodium hydroxide of unknown concentration (NaOH) — About 30 mL (roughly 0.1 M)",
+      "Phenolphthalein indicator — 1–2 drops for each titration",
+      "Distilled water (H₂O) — For rinsing the glassware"
+    ],
+    "products": [],
+    "steps": [
+      {
+        "instruction": "Rinse the burette with a little of the HCl, then fill it with HCl using the funnel. Remove the funnel, let a little acid run out so that the tip has no air bubble, and note the initial reading at the bottom of the meniscus, with your eye level with it.",
+        "observation": ""
+      },
+      {
+        "instruction": "Rinse the pipette with a little of the NaOH solution. Using the pipette filler, transfer exactly 10.0 mL of NaOH into a conical flask that has been rinsed only with distilled water.",
+        "observation": ""
+      },
+      {
+        "instruction": "Add 1–2 drops of phenolphthalein to the flask.",
+        "observation": "The solution turns pink."
+      },
+      {
+        "instruction": "Place the flask on the white tile under the burette. Add the acid slowly while swirling the flask.",
+        "observation": "Where each drop falls, the pink colour disappears for a moment and comes back when you swirl."
+      },
+      {
+        "instruction": "Near the end, add the acid one drop at a time. Stop when a single drop makes the pink colour disappear and the solution stays colourless on swirling. Note the final reading.",
+        "observation": "Pink changes to colourless with one drop: this is the end point."
+      },
+      {
+        "instruction": "Repeat the titration until you get readings that agree (concordant readings). Then calculate: concentration of NaOH = (concentration of HCl × volume of HCl) ÷ volume of NaOH.",
+        "observation": ""
+      }
+    ],
+    "result": "At the end point all the base has been neutralised: NaOH + HCl → NaCl + H₂O. Because the acid and base react in a 1 : 1 ratio, the volume of acid used gives the concentration of the NaOH solution.",
+    "explanation": "",
+    "examPoint": "",
+    "realLife": "",
+    "safety": [
+      "Wear safety goggles and a lab coat: acids and alkalis can harm the eyes even when dilute.",
+      "Never suck a pipette by mouth. Always use a pipette filler.",
+      "Fill the burette carefully with a funnel, keeping its top below eye level so that no acid can splash into your eyes."
+    ],
+    "limits": [
+      "The burette is run with buttons in 1.0 mL and 0.1 mL portions; a real burette can add single drops of about 0.05 mL. The conical flask is drawn as a beaker.",
+      "The NaOH concentration is fixed in the simulation, so the end point is always at the same reading. In a real lab readings vary slightly, which is why you repeat for concordant readings."
+    ],
+    "viva": [
+      {
+        "question": "What is the end point of a titration?",
+        "answer": "The point at which the indicator changes colour, showing that the acid and the base have just reacted completely."
+      },
+      {
+        "question": "What colour change marks the end point when HCl from the burette is added to NaOH with phenolphthalein?",
+        "answer": "Pink to colourless. Phenolphthalein is pink in the basic solution and becomes colourless once the base is neutralised."
+      }
+    ],
+    "source": "NCERT Class 10 · 2.1.4, Activity 2.6",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-zinc-sulphuric-acid",
+    "sourceId": "rx-zinc-sulphuric-acid",
+    "title": "Zinc and dilute sulphuric acid",
+    "category": "reaction",
+    "categoryLabel": "Gas evolution",
+    "kind": "Acid + metal reaction",
+    "aim": "To observe the reaction of an acid with a metal.",
+    "equation": "Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)",
+    "tags": [
+      "Metal + acid",
+      "Gas test"
+    ],
+    "palette": {
+      "liquid": "#E8EEF5",
+      "liquidTop": "#F5F8FB",
+      "accent": "#6AA8FF",
+      "bubbles": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "Zinc, Zn",
+      "Dilute sulphuric acid, H₂SO₄"
+    ],
+    "products": [
+      "Zinc sulphate, ZnSO₄",
+      "Hydrogen gas, H₂"
+    ],
+    "steps": [
+      {
+        "instruction": "Put a few zinc granules in the beaker",
+        "observation": "Grey zinc granules are in the beaker."
+      },
+      {
+        "instruction": "Add dilute sulphuric acid",
+        "observation": "Bubbles of gas form on the zinc. The gas burns with a pop sound — it is hydrogen."
+      }
+    ],
+    "result": "Zinc reacted with the acid to form zinc sulphate, and hydrogen gas bubbled out.",
+    "explanation": "Zinc is above hydrogen in the reactivity series, so it displaces hydrogen from the acid: acid + metal → salt + hydrogen.",
+    "examPoint": "Name the gas and its test (burns with a pop sound), and write acid + metal → salt + hydrogen with this equation.",
+    "realLife": "Acidic foods like pickles and curd are not stored in brass or copper vessels because the acid reacts with the metal.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 10 · 2.1.2, Activity 2.3",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "kmno4_oxalic_titration",
+    "sourceId": "kmno4_oxalic_titration",
+    "title": "KMnO₄ vs oxalic acid",
+    "category": "titration",
+    "categoryLabel": "Redox titration",
+    "kind": "Redox titration",
+    "aim": "To find the molarity of a potassium permanganate solution by titrating it against a standard solution of oxalic acid.",
+    "equation": "5C₂O₄²⁻ + 2MnO₄⁻ + 16H⁺ → 2Mn²⁺ + 8H₂O + 10CO₂",
+    "tags": [
+      "Titration",
+      "KMnO₄"
+    ],
+    "palette": {
+      "liquid": "#7C3AED",
+      "liquidTop": "#A78BFA",
+      "accent": "#A78BFA"
+    },
+    "requirementsTitle": "Chemicals",
+    "requirements": [
+      "Standard oxalic acid solution (H₂C₂O₄) — About 50 mL of 0.05 M solution",
+      "Potassium permanganate solution of unknown molarity (KMnO₄) — About 50 mL (roughly 0.02 M)",
+      "Dilute sulphuric acid (H₂SO₄) — About 10 mL (one test tube) for each titration"
+    ],
+    "products": [],
+    "steps": [
+      {
+        "instruction": "Rinse the burette with the KMnO₄ solution, fill it and note the initial reading. KMnO₄ is dark, so read the upper edge of the meniscus.",
+        "observation": ""
+      },
+      {
+        "instruction": "Pipette exactly 10.0 mL of the oxalic acid solution into a clean conical flask and add about 10 mL (one test tube) of dilute sulphuric acid.",
+        "observation": ""
+      },
+      {
+        "instruction": "Warm the flask to about 60–70 °C.",
+        "observation": ""
+      },
+      {
+        "instruction": "Run in the KMnO₄ while swirling the hot flask on the white tile.",
+        "observation": "The purple colour of each portion disappears. The first few drops decolourise slowly; then the colour goes quickly."
+      },
+      {
+        "instruction": "Stop when one drop gives a light pink colour that stays on swirling. Note the final reading.",
+        "observation": "A permanent light pink colour: the end point."
+      },
+      {
+        "instruction": "Repeat for concordant readings, then calculate: c(KMnO₄) = (2/5) × c(oxalic acid) × V(oxalic acid) ÷ V(KMnO₄).",
+        "observation": ""
+      }
+    ],
+    "result": "At the end point all the oxalate has been oxidised by permanganate: 5C₂O₄²⁻ + 2MnO₄⁻ + 16H⁺ → 2Mn²⁺ + 8H₂O + 10CO₂. The 2 : 5 mole ratio gives the molarity of KMnO₄.",
+    "explanation": "",
+    "examPoint": "",
+    "realLife": "",
+    "safety": [
+      "Wear safety goggles and a lab coat.",
+      "Never suck a pipette by mouth — always use a pipette filler.",
+      "Hold the hot flask with tongs or a cloth, and keep the burner away from your sleeves and papers."
+    ],
+    "limits": [
+      "This lab covers only the titration against oxalic acid. Weighing oxalic acid and making the standard solution are not simulated.",
+      "Warming is shown by a flame icon; the app does not measure or control the temperature."
+    ],
+    "viva": [
+      {
+        "question": "Why is no separate indicator used in KMnO₄ titrations?",
+        "answer": "KMnO₄ is a self-indicator. Its purple MnO₄⁻ ions are reduced to almost colourless Mn²⁺, so the first permanent light pink shows the end point."
+      },
+      {
+        "question": "Why is the oxalic acid solution warmed before titration?",
+        "answer": "The reaction is slow at room temperature; warming (to about 50–60 °C) makes it fast enough. It is not boiled, as oxalic acid would decompose."
+      }
+    ],
+    "source": "CBSE Classes 11–12 · Class XII practical J",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-quicklime-water",
+    "sourceId": "rx-quicklime-water",
+    "title": "Quicklime and water",
+    "category": "reaction",
+    "categoryLabel": "Exothermic",
+    "kind": "Combination reaction (exothermic)",
+    "aim": "To observe the action of water on quicklime (calcium oxide).",
+    "equation": "CaO(s) + H₂O(l) → Ca(OH)₂(aq) + Heat",
+    "tags": [
+      "Combination",
+      "Exothermic"
+    ],
+    "palette": {
+      "liquid": "#DDF3EC",
+      "liquidTop": "#F0FAF7",
+      "accent": "#34D399",
+      "steam": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "Calcium oxide (quicklime), CaO",
+      "Water, H₂O"
+    ],
+    "products": [
+      "Calcium hydroxide (slaked lime), Ca(OH)₂",
+      "Heat"
+    ],
+    "steps": [
+      {
+        "instruction": "Put a small amount of calcium oxide (quicklime) in the beaker",
+        "observation": "White lumps of quicklime are in the beaker."
+      },
+      {
+        "instruction": "Slowly add water to the quicklime",
+        "observation": "It reacts vigorously and the beaker becomes hot! Slaked lime forms."
+      }
+    ],
+    "result": "Calcium oxide reacted vigorously with water to form calcium hydroxide (slaked lime), and a large amount of heat was given out.",
+    "explanation": "Two substances combined to form a single product, so it is a combination reaction. Heat is released, so it is also exothermic.",
+    "examPoint": "Classify it as a combination and exothermic reaction, write the balanced equation with states, and name the products (slaked lime + heat).",
+    "realLife": "A solution of slaked lime is used for whitewashing walls; it slowly reacts with carbon dioxide in the air to form a thin shiny layer of calcium carbonate.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 10 · 1.2.1, Activity 1.4",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-ferrous-sulphate-heat",
+    "sourceId": "rx-ferrous-sulphate-heat",
+    "title": "Heating ferrous sulphate crystals",
+    "category": "reaction",
+    "categoryLabel": "Decomposition",
+    "kind": "Thermal decomposition reaction",
+    "aim": "To observe the action of heat on ferrous sulphate crystals.",
+    "equation": "2FeSO₄(s) →(heat) Fe₂O₃(s) + SO₂(g) + SO₃(g)",
+    "tags": [
+      "Thermal decomposition",
+      "Colour change"
+    ],
+    "palette": {
+      "liquid": "#C9B79C",
+      "liquidTop": "#E4D8C6",
+      "accent": "#FBBF24",
+      "smoke": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "Ferrous sulphate, FeSO₄"
+    ],
+    "products": [
+      "Ferric oxide, Fe₂O₃ (solid)",
+      "Sulphur dioxide, SO₂ (gas)",
+      "Sulphur trioxide, SO₃ (gas)"
+    ],
+    "steps": [
+      {
+        "instruction": "Put about 2 g of ferrous sulphate crystals in a dry container",
+        "observation": "The crystals are pale green."
+      },
+      {
+        "instruction": "Heat the crystals over the burner",
+        "observation": "The green colour changes and a reddish-brown solid is left; a smell of burning sulphur comes out."
+      }
+    ],
+    "result": "On heating, the crystals first lost their water and changed colour, then broke down into solid ferric oxide and the gases sulphur dioxide and sulphur trioxide.",
+    "explanation": "Heat supplied the energy to break one reactant into simpler products, so this is a thermal decomposition reaction.",
+    "examPoint": "Note the colour change (green → reddish-brown), the smell of burning sulphur, and the balanced equation; classify it as thermal decomposition.",
+    "realLife": "Thermal decomposition is used in industry: heating limestone gives quick lime, which is used to make cement.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 10 · 1.2.2, Activity 1.5",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-iron-copper-sulphate",
+    "sourceId": "rx-iron-copper-sulphate",
+    "title": "Iron nails in copper sulphate solution",
+    "category": "reaction",
+    "categoryLabel": "Displacement",
+    "kind": "Displacement reaction",
+    "aim": "To observe what happens when iron nails are kept in copper sulphate solution.",
+    "equation": "Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)",
+    "tags": [
+      "Redox",
+      "Displacement"
+    ],
+    "palette": {
+      "liquid": "#3B82F6",
+      "liquidTop": "#60A5FA",
+      "accent": "#6AA8FF",
+      "precipitate": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "Iron, Fe",
+      "Copper sulphate, CuSO₄"
+    ],
+    "products": [
+      "Ferrous sulphate, FeSO₄",
+      "Copper, Cu"
+    ],
+    "steps": [
+      {
+        "instruction": "Pour copper sulphate solution into the beaker",
+        "observation": "A clear blue solution."
+      },
+      {
+        "instruction": "Drop the clean iron nails into the solution",
+        "observation": "The nails turn brownish and the blue colour fades."
+      }
+    ],
+    "result": "Iron took the place of copper in the solution: a brown layer of copper coated the nails and the blue copper sulphate changed to ferrous sulphate.",
+    "explanation": "Iron is more reactive than copper, so it displaces copper from its salt solution.",
+    "examPoint": "Give both observations (brown coating on the nail, blue colour fading), the balanced equation and the reason (iron is more reactive than copper).",
+    "realLife": "This is why copper sulphate solution should not be stored in an iron container. Displacement is also used to extract metals, as in the thermite reaction that joins railway tracks.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 10 · 1.2.3, Activity 1.9",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-silver-chloride-sunlight",
+    "sourceId": "rx-silver-chloride-sunlight",
+    "title": "Silver chloride in sunlight",
+    "category": "reaction",
+    "categoryLabel": "Photochemical",
+    "kind": "Photolytic decomposition reaction",
+    "aim": "To observe the effect of sunlight on silver chloride.",
+    "equation": "2AgCl(s) →(sunlight) 2Ag(s) + Cl₂(g)",
+    "tags": [
+      "Photolysis",
+      "Colour change"
+    ],
+    "palette": {
+      "liquid": "#E9E9F0",
+      "liquidTop": "#F7F7FA",
+      "accent": "#A78BFA",
+      "sunlight": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "Silver chloride, AgCl"
+    ],
+    "products": [
+      "Silver, Ag",
+      "Chlorine, Cl₂"
+    ],
+    "steps": [
+      {
+        "instruction": "Put about 2 g of silver chloride in a china dish",
+        "observation": "Silver chloride is a white solid."
+      },
+      {
+        "instruction": "Keep it in sunlight for some time",
+        "observation": "The white silver chloride slowly turns grey."
+      }
+    ],
+    "result": "Sunlight decomposed white silver chloride into grey silver and chlorine gas.",
+    "explanation": "Light supplied the energy to break one compound into simpler substances: a decomposition reaction driven by light.",
+    "examPoint": "State the colour change (white → grey), write the equation with 'sunlight' over the arrow, and name it a photolytic decomposition.",
+    "realLife": "This reaction of silver salts is used in black-and-white photography; silver chloride is kept in dark bottles.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 10 · 1.2.2, Activity 1.8",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-tollens-test",
+    "sourceId": "rx-tollens-test",
+    "title": "Tollens' test (silver mirror)",
+    "category": "organic",
+    "categoryLabel": "Aldehyde test",
+    "kind": "Test for the aldehyde group (oxidation)",
+    "aim": "To identify an aldehyde with Tollens' reagent.",
+    "equation": "RCHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → RCOO⁻ + 2Ag + 2H₂O + 4NH₃",
+    "tags": [
+      "Organic test",
+      "Silver mirror"
+    ],
+    "palette": {
+      "liquid": "#E8EEF5",
+      "liquidTop": "#F5F8FB",
+      "accent": "#C0C0D8",
+      "mirror": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "An aldehyde, RCHO (here ethanal)",
+      "Tollens' reagent, [Ag(NH₃)₂]⁺ in alkaline solution"
+    ],
+    "products": [
+      "Carboxylate ion, RCOO⁻",
+      "Silver, Ag (the silver mirror)"
+    ],
+    "steps": [
+      {
+        "instruction": "Take freshly prepared Tollens' reagent",
+        "observation": "Colourless Tollens' reagent is in the test tube."
+      },
+      {
+        "instruction": "Add a few drops of the aldehyde (ethanal)",
+        "observation": "The liquids mix; nothing visible happens yet."
+      },
+      {
+        "instruction": "Warm the test tube in a hot water bath",
+        "observation": "A shiny silver mirror forms on the inside of the glass (sometimes a grey-black precipitate of silver)."
+      }
+    ],
+    "result": "The aldehyde was oxidised to a carboxylate ion and the silver ions of Tollens' reagent were reduced to silver metal, which coated the glass as a mirror.",
+    "explanation": "Aldehydes have a hydrogen on the carbonyl carbon and are easily oxidised, even by a mild oxidising agent. Ketones are not, so this test tells them apart.",
+    "examPoint": "Give the observation (silver mirror), name the reagent (ammoniacal silver nitrate) and explain why ketones do not give Tollens' test.",
+    "realLife": "A reaction of this kind was once used to coat glass with silver to make mirrors.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 12 · 8.4 (oxidation: Tollens' test)",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-fehling-test",
+    "sourceId": "rx-fehling-test",
+    "title": "Fehling's test",
+    "category": "organic",
+    "categoryLabel": "Aldehyde test",
+    "kind": "Test for the aldehyde group (oxidation)",
+    "aim": "To identify an aliphatic aldehyde with Fehling's solution.",
+    "equation": "RCHO + 2Cu²⁺ + 5OH⁻ → RCOO⁻ + Cu₂O + 3H₂O",
+    "tags": [
+      "Organic test",
+      "Red precipitate"
+    ],
+    "palette": {
+      "liquid": "#2563EB",
+      "liquidTop": "#60A5FA",
+      "accent": "#FB923C",
+      "precipitate": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "An aliphatic aldehyde, RCHO (here ethanal)",
+      "Copper(II) ions in Fehling's solution"
+    ],
+    "products": [
+      "Carboxylate ion, RCOO⁻",
+      "Copper(I) oxide, Cu₂O (reddish-brown precipitate)"
+    ],
+    "steps": [
+      {
+        "instruction": "Take Fehling's solution A",
+        "observation": "A blue solution of copper sulphate."
+      },
+      {
+        "instruction": "Add an equal volume of Fehling's solution B",
+        "observation": "A deep blue solution forms (the copper(II) tartrate complex)."
+      },
+      {
+        "instruction": "Add a few drops of the aldehyde (ethanal)",
+        "observation": "The deep blue colour stays while cold."
+      },
+      {
+        "instruction": "Heat the test tube in a boiling water bath",
+        "observation": "A reddish-brown precipitate of copper(I) oxide forms."
+      }
+    ],
+    "result": "The aldehyde was oxidised to a carboxylate ion and the copper(II) ions were reduced to reddish-brown copper(I) oxide.",
+    "explanation": "Aliphatic aldehydes are easily oxidised and reduce Cu²⁺ to Cu₂O. Ketones and aromatic aldehydes do not, so Fehling's test helps tell them apart.",
+    "examPoint": "Give the observation (reddish-brown precipitate of Cu₂O) and state which compounds do not give Fehling's test (ketones, aromatic aldehydes).",
+    "realLife": "A similar copper(II) test was used for a long time to detect sugar (glucose) in urine.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 12 · 8.4 (oxidation: Fehling's test)",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-phenol-bromine-water",
+    "sourceId": "rx-phenol-bromine-water",
+    "title": "Phenol and bromine water",
+    "category": "organic",
+    "categoryLabel": "Phenol test",
+    "kind": "Test for the phenolic group (bromination)",
+    "aim": "To observe the reaction of phenol with bromine water.",
+    "equation": "C₆H₅OH + 3Br₂ (aq) → 2,4,6-tribromophenol + 3HBr",
+    "tags": [
+      "Bromination",
+      "Precipitate"
+    ],
+    "palette": {
+      "liquid": "#F6E8B1",
+      "liquidTop": "#FBF3D2",
+      "accent": "#FBBF24",
+      "precipitate": true
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "Phenol, C₆H₅OH",
+      "Bromine water, Br₂(aq)"
+    ],
+    "products": [
+      "2,4,6-Tribromophenol (white precipitate)",
+      "Hydrogen bromide, HBr"
+    ],
+    "steps": [
+      {
+        "instruction": "Take some phenol solution",
+        "observation": "A colourless solution of phenol."
+      },
+      {
+        "instruction": "Add bromine water drop by drop",
+        "observation": "The orange colour of bromine water disappears and a white precipitate of 2,4,6-tribromophenol forms."
+      }
+    ],
+    "result": "Bromine substituted three hydrogens of the benzene ring of phenol, giving a white precipitate of 2,4,6-tribromophenol.",
+    "explanation": "The –OH group makes the benzene ring very reactive (it activates the ortho and para positions), so phenol reacts with bromine water even without a catalyst.",
+    "examPoint": "Write the equation and the observation (white precipitate), and explain why the –OH group makes the ring react so easily.",
+    "realLife": "The white precipitate with bromine water is a quick laboratory test that tells phenol apart from alcohols.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 12 · 7.4 (bromination of phenol)",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "rx-ferric-thiocyanate",
+    "sourceId": "rx-ferric-thiocyanate",
+    "title": "Iron(III) and thiocyanate equilibrium",
+    "category": "equilibrium",
+    "categoryLabel": "Equilibrium",
+    "kind": "Equilibrium shift (Le Chatelier's principle)",
+    "aim": "To see how changing the concentration of a reactant shifts the equilibrium between Fe³⁺ and SCN⁻ ions.",
+    "equation": "Fe³⁺(aq) + SCN⁻(aq) ⇌ [Fe(SCN)]²⁺(aq)",
+    "tags": [
+      "Le Chatelier",
+      "Colour change"
+    ],
+    "palette": {
+      "liquid": "#B91C1C",
+      "liquidTop": "#DC2626",
+      "accent": "#F87171"
+    },
+    "requirementsTitle": "Reactants",
+    "requirements": [
+      "Iron(III) ions, Fe³⁺ (from ferric chloride)",
+      "Thiocyanate ions, SCN⁻ (from potassium thiocyanate)"
+    ],
+    "products": [
+      "Thiocyanatoiron(III) ion, [Fe(SCN)]²⁺ (blood red)"
+    ],
+    "steps": [
+      {
+        "instruction": "Add ferric chloride solution",
+        "observation": "A pale yellow solution of Fe³⁺ ions."
+      },
+      {
+        "instruction": "Add potassium thiocyanate solution",
+        "observation": "The solution turns blood red: [Fe(SCN)]²⁺ ions have formed."
+      },
+      {
+        "instruction": "Dilute the mixture with water",
+        "observation": "On dilution the red colour becomes lighter."
+      },
+      {
+        "instruction": "Add a little more potassium thiocyanate solution",
+        "observation": "The red colour deepens: extra SCN⁻ shifts the equilibrium forward, forming more [Fe(SCN)]²⁺."
+      }
+    ],
+    "result": "Fe³⁺ and SCN⁻ ions formed blood-red [Fe(SCN)]²⁺ ions. Adding more SCN⁻ made the colour deeper.",
+    "explanation": "When the concentration of a reactant is increased, the equilibrium shifts in the direction that uses it up — forward here — so more of the red complex forms (Le Chatelier's principle).",
+    "examPoint": "State Le Chatelier's principle and explain the deeper red colour on adding more SCN⁻ (or Fe³⁺) using this equilibrium.",
+    "realLife": "Coloured complexes like this one are used to measure very small amounts of iron in water samples.",
+    "safety": [],
+    "limits": [],
+    "viva": [],
+    "source": "NCERT Class 11 · 6.8.1 (effect of concentration change)",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "hcl_sodium_carbonate_titration",
+    "sourceId": "hcl_sodium_carbonate_titration",
+    "title": "HCl vs sodium carbonate",
+    "category": "titration",
+    "categoryLabel": "Acid–base titration",
+    "kind": "Acid–base titration",
+    "aim": "To find the concentration of hydrochloric acid by titrating it against a standard solution of sodium carbonate, using methyl orange as the indicator.",
+    "equation": "Na₂CO₃(aq) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g)",
+    "tags": [
+      "Titration",
+      "Methyl orange"
+    ],
+    "palette": {
+      "liquid": "#FDBA74",
+      "liquidTop": "#FED7AA",
+      "accent": "#FB923C"
+    },
+    "requirementsTitle": "Chemicals",
+    "requirements": [
+      "Standard sodium carbonate solution (Na₂CO₃) — About 50 mL of 0.05 M solution",
+      "Hydrochloric acid of unknown concentration (HCl) — About 50 mL (roughly 0.1 M)",
+      "Methyl orange indicator — 1–2 drops for each titration"
+    ],
+    "products": [],
+    "steps": [
+      {
+        "instruction": "Rinse the burette with a little of the HCl, fill it using the funnel, remove the funnel, clear any air bubble from the tip and note the initial reading.",
+        "observation": ""
+      },
+      {
+        "instruction": "Rinse the pipette with the sodium carbonate solution, then use the pipette filler to transfer exactly 10.0 mL of it into a conical flask rinsed only with distilled water.",
+        "observation": ""
+      },
+      {
+        "instruction": "Add 1–2 drops of methyl orange.",
+        "observation": "The solution turns yellow."
+      },
+      {
+        "instruction": "Place the flask on the white tile and run in the HCl while swirling. Near the end, add it drop by drop.",
+        "observation": "Where the acid falls the colour turns orange-red for a moment and returns to yellow on swirling."
+      },
+      {
+        "instruction": "Stop when one drop changes the yellow to orange-red (onion pink) that stays on swirling. Note the final reading.",
+        "observation": "Yellow changes to orange-red: this is the end point."
+      },
+      {
+        "instruction": "Repeat until you get readings that agree (concordant readings). Then calculate: c(HCl) = 2 × c(Na₂CO₃) × V(Na₂CO₃) ÷ V(HCl).",
+        "observation": ""
+      }
+    ],
+    "result": "At the end point all the sodium carbonate has reacted: Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂. Because of the 1 : 2 mole ratio, the volume of HCl used gives its concentration.",
+    "explanation": "",
+    "examPoint": "",
+    "realLife": "",
+    "safety": [
+      "Wear safety goggles and a lab coat.",
+      "Never suck a pipette by mouth — always use a pipette filler.",
+      "Fill the burette with its top below eye level so that no acid can splash into your eyes."
+    ],
+    "limits": [
+      "This lab covers only the HCl–sodium carbonate titration. Weighing sodium carbonate and making the standard solution are not simulated.",
+      "The burette is run with buttons in 1.0 mL and 0.1 mL portions; a real burette can add single drops of about 0.05 mL. The flask is drawn as a beaker."
+    ],
+    "viva": [
+      {
+        "question": "Why is methyl orange used here instead of phenolphthalein?",
+        "answer": "Phenolphthalein changes colour when the carbonate has only been converted to hydrogencarbonate (half-way). Methyl orange changes colour when neutralisation is complete."
+      },
+      {
+        "question": "What colour change marks the end point?",
+        "answer": "Yellow to orange-red (the first permanent change from yellow)."
+      }
+    ],
+    "source": "CBSE Classes 11–12 · Class XI practical E",
+    "review": "sourceChecked"
+  },
+  {
+    "slug": "oxygen_preparation",
+    "sourceId": "oxygen_preparation",
+    "title": "Preparing oxygen from H₂O₂",
+    "category": "preparation",
+    "categoryLabel": "Gas preparation",
+    "kind": "Gas preparation",
+    "aim": "To prepare oxygen by decomposing hydrogen peroxide with manganese dioxide as a catalyst, and to test the gas.",
+    "equation": "2H₂O₂(aq) → 2H₂O(l) + O₂(g)",
+    "tags": [
+      "Catalysis",
+      "Gas test"
+    ],
+    "palette": {
+      "liquid": "#E8EEF5",
+      "liquidTop": "#F5F8FB",
+      "accent": "#22D3EE",
+      "bubbles": true
+    },
+    "requirementsTitle": "Chemicals",
+    "requirements": [
+      "Dilute hydrogen peroxide solution (about 6%, '20 volume') (H₂O₂) — About 20–30 mL",
+      "Manganese dioxide powder (MnO₂) — A small spatula-tip (about 0.5 g)",
+      "Water (H₂O) — Enough to cover the lower end of the thistle funnel"
+    ],
+    "products": [],
+    "steps": [
+      {
+        "instruction": "Put the manganese dioxide in the flask and add a little water, so that the lower end of the thistle funnel will dip under the liquid.",
+        "observation": "The black powder does not dissolve."
+      },
+      {
+        "instruction": "Fit the cork carrying the thistle funnel and the delivery tube. Place the free end of the delivery tube under a gas jar filled with water, standing on the beehive shelf in the trough.",
+        "observation": ""
+      },
+      {
+        "instruction": "Pour the hydrogen peroxide slowly through the thistle funnel, a little at a time.",
+        "observation": "Brisk effervescence: a colourless gas is given off."
+      },
+      {
+        "instruction": "Let the first few bubbles escape, then collect the gas in the gas jars by downward displacement of water. Cover each full jar with its lid.",
+        "observation": "The gas pushes the water out of the jar."
+      },
+      {
+        "instruction": "Put a glowing (not burning) wooden splinter into a jar of the gas.",
+        "observation": "The glowing splinter bursts into flame."
+      },
+      {
+        "instruction": "When the bubbling stops, look at the flask.",
+        "observation": "The black manganese dioxide is still there."
+      }
+    ],
+    "result": "Hydrogen peroxide decomposes into water and oxygen; manganese dioxide speeds this up without being used up, so it is a catalyst. Oxygen is a colourless gas that relights a glowing splinter. In Class 11 you will also meet this reaction as a disproportionation: oxygen goes from −1 in H₂O₂ to −2 in water and 0 in O₂.",
+    "explanation": "",
+    "examPoint": "",
+    "realLife": "",
+    "safety": [
+      "Wear safety goggles: hydrogen peroxide irritates the eyes and skin.",
+      "Use only dilute hydrogen peroxide and add it slowly in small portions — the reaction can froth up quickly.",
+      "Never seal the apparatus completely: the gas must have a way out, or the pressure will build up."
+    ],
+    "limits": [
+      "The virtual lab draws an open beaker. A real preparation uses a closed flask with a thistle funnel and a delivery tube, and the gas is collected over water — collecting the gas is not simulated.",
+      "The glowing-splinter test is shown as a written observation, without a flame."
+    ],
+    "viva": [
+      {
+        "question": "What is the role of manganese dioxide in this experiment?",
+        "answer": "It is a catalyst: it speeds up the decomposition of hydrogen peroxide and remains unchanged at the end."
+      },
+      {
+        "question": "How is oxygen tested?",
+        "answer": "A glowing splinter bursts into flame in it, because oxygen supports combustion."
+      }
+    ],
+    "source": "NCERT Class 10 · 1.2.2 (decomposition reactions)",
+    "review": "sourceChecked"
+  }
+]

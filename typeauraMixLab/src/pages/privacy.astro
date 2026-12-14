@@ -1,0 +1,227 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const description =
+  'How Virtual Chemistry Lab handles your data: local-first notes and progress, no account, anonymous content sync, AI questions only when you ask, and Google Play purchases.';
+
+const sections = [
+  { id: 'summary', label: 'The short version' },
+  { id: 'on-device', label: 'What stays on your device' },
+  { id: 'sync', label: 'Content sync' },
+  { id: 'ai', label: 'AI tutor' },
+  { id: 'purchases', label: 'Premium purchases' },
+  { id: 'website', label: 'This website' },
+  { id: 'children', label: 'Students and children' },
+  { id: 'rights', label: 'Your choices' },
+  { id: 'security', label: 'Security and retention' },
+  { id: 'changes', label: 'Changes to this policy' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const updated = '14 December 2026';
+---
+
+<Layout title="Privacy policy — your notes stay on your device" description={description}>
+  <section class="page-hero page-hero--left">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <Icon name="arrow-right" />
+        <span aria-current="page">Privacy</span>
+      </nav>
+      <p class="eyebrow">Privacy policy</p>
+      <h1>Your notes are yours.<br /><span class="gradient-text">We keep it that way.</span></h1>
+      <p class="lede">
+        Virtual Chemistry Lab has no account, no ads and no profile. Your notes,
+        bookmarks, focus sessions and progress live on your device. This page explains
+        the small amount of data that leaves it, and when.
+      </p>
+      <ul class="hero-points">
+        <li><Icon name="check" /> No sign-up</li>
+        <li><Icon name="check" /> No advertising ID</li>
+        <li><Icon name="check" /> AI only when you ask</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="container legal-layout">
+    <aside class="legal-toc">
+      <p>On this page</p>
+      <nav aria-label="Privacy policy sections">
+        {sections.map((section) => (
+          <a href={`#${section.id}`}>{section.label}</a>
+        ))}
+      </nav>
+    </aside>
+
+    <article class="legal-body">
+      <p class="updated">Applies to the Virtual Chemistry Lab Android app and this website · Last updated {updated}</p>
+
+      <h2 id="summary">The short version</h2>
+      <p>
+        <strong>We do not ask who you are.</strong> There is no account, no email
+        address, no phone number and no advertising identifier. The app does not
+        contain third-party ad SDKs, and we do not sell data.
+      </p>
+      <ul>
+        <li>Study data — notes, bookmarks, attempts, focus sessions, progress and settings — is stored locally on your device.</li>
+        <li>Content sync sends an anonymous install ID plus board, class, app version and platform so the right syllabus can be served.</li>
+        <li>The AI tutor works only when you tap an AI action. It receives your question, the current board/class/chapter/topic context and your language — not your notes or progress.</li>
+        <li>Premium is a one-time purchase handled by Google Play. We receive a purchase token to verify the entitlement; we never see your card details.</li>
+        <li>This marketing website is static. It sets no analytics or advertising cookies.</li>
+      </ul>
+
+      <h2 id="on-device">What stays on your device</h2>
+      <p>
+        The following is written to the app's local storage on your phone and is not
+        uploaded to us as a study record:
+      </p>
+      <ul>
+        <li>Your selected board, academic year, class and language.</li>
+        <li>Personal notes, highlights and bookmarks.</li>
+        <li>Virtual lab attempts, observations, answers and completed practicals.</li>
+        <li>Focus sessions, streaks, focus time, accuracy and other progress statistics.</li>
+        <li>Premium entitlement status after verification (the verified status is cached so the app works offline).</li>
+        <li>App preferences such as theme, font size and timer length.</li>
+      </ul>
+      <p>
+        You can delete all of this from the app's settings where available, or by
+        clearing the app's storage in Android settings, or by uninstalling the app.
+        Uninstalling also removes local data; it does not cancel a Google Play
+        purchase.
+      </p>
+
+      <h2 id="sync">Content sync</h2>
+      <p>
+        On app start, the app may fetch updated curriculum content — board and class
+        manifests, chapters, notes, practical guides, reactions and previous year
+        questions — from our content API. Bundled content always works, so sync is
+        additive and the app remains usable offline.
+      </p>
+      <p>When sync runs, the request includes:</p>
+      <ul>
+        <li>An <strong>anonymous install ID</strong> generated by the app (a random identifier, not tied to your Google account or hardware serial).</li>
+        <li>Selected board, academic year, class and app version.</li>
+        <li>Platform information and standard request metadata, such as IP address, needed to serve and secure the API.</li>
+      </ul>
+      <p>
+        This is used to return the correct syllabus, understand which board/class
+        combinations are in use, and protect the service from abuse. It is not used
+        for advertising or profiling. Server request logs are retained for a limited
+        operational period.
+      </p>
+
+      <h2 id="ai">AI tutor</h2>
+      <p>
+        The AI tutor is optional. Nothing is sent when you read notes or run a lab.
+        When you tap <strong>Ask AI</strong>, the app sends:
+      </p>
+      <ul>
+        <li>Your question or the structured action you chose (Explain, Example, Analogy, Viva Practice).</li>
+        <li>The context you are studying: board, class, chapter, topic, and — where relevant — the reaction or practical.</li>
+        <li>Your selected language (English or Hindi).</li>
+      </ul>
+      <p>
+        Your personal notes, bookmarks, focus history and progress are not included.
+        The request is processed by an AI model provider through our server proxy to
+        generate the answer, then returned to the app. AI answers are labelled
+        <strong>“AI Explanation”</strong> and are never merged into reviewed notes,
+        reactions or PYQs.
+      </p>
+      <p>
+        Do not include personal information — your name, phone number, address, school
+        roll number or anything else identifying — in an AI question. AI outputs can
+        be wrong; always cross-check them against your textbook and the verified
+        content in the app.
+      </p>
+
+      <h2 id="purchases">Premium purchases</h2>
+      <p>
+        Premium is a one-time in-app purchase processed by <strong>Google Play</strong>.
+        Google handles payment and tax. We never receive or store your card or bank
+        details.
+      </p>
+      <p>
+        To unlock and restore Premium, our server verifies the purchase with the Google
+        Play Developer API. For that verification we process the purchase token,
+        product ID, order ID and the app's anonymous install ID. This record is used
+        only to confirm entitlement, prevent fraud and support restore requests. It is
+        not linked to your name or Google account by us.
+      </p>
+      <p>
+        Google's handling of payment data is governed by
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+        Refund requests are handled through Google Play under its policies.
+      </p>
+
+      <h2 id="website">This website</h2>
+      <p>
+        This is a static informational website. It does not create accounts, run
+        analytics, set advertising cookies or embed social trackers. The only
+        third-party request is to Google Fonts to load the Inter and JetBrains Mono
+        typefaces; your browser sends standard request metadata to Google's font
+        service. You can block it without losing the site's content.
+      </p>
+      <p>
+        If you email us, we receive your email address and whatever you write. We use
+        it only to reply and, for content reports, to check and correct the material.
+        Please do not send sensitive personal information.
+      </p>
+
+      <h2 id="children">Students and children</h2>
+      <p>
+        The app is designed for school students, including children under 18. It does
+        not require an account and does not collect names, ages, email addresses or
+        phone numbers. Because there is no account, we cannot identify an individual
+        student's data. Parents and teachers can manage the app through the device's
+        normal Android controls.
+      </p>
+      <p>
+        If you believe a child has sent personal information to us by email or in an AI
+        question, contact us and we will delete what we can identify.
+      </p>
+
+      <h2 id="rights">Your choices</h2>
+      <ul>
+        <li><strong>Delete local data:</strong> clear the app's storage in Android settings, or uninstall the app.</li>
+        <li><strong>Stop content sync:</strong> the app remains usable with bundled content; you can restrict background data for the app in Android settings.</li>
+        <li><strong>Avoid AI processing:</strong> simply do not tap an AI action. All core study features work without it.</li>
+        <li><strong>Ask a question or request deletion:</strong> email <a href={`mailto:${site.email}`}>{site.email}</a> with enough detail for us to locate the relevant record (for example, a purchase order ID for entitlement support).</li>
+      </ul>
+
+      <h2 id="security">Security and retention</h2>
+      <p>
+        API traffic uses HTTPS. Access to server systems is restricted, and we keep
+        only the data needed to operate content sync, AI requests and purchase
+        verification. Operational logs are retained for a limited period and then
+        deleted or aggregated. No system is perfectly secure, but we do not hold the
+        kind of personal profile that makes a breach catastrophic for students.
+      </p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>
+        If the app starts to handle data differently — for example, if optional cloud
+        backup is added — this page will be updated before that feature ships, and the
+        date at the top will change. Material changes will also be noted in the app's
+        release notes.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        Questions about privacy, data deletion or a purchase entitlement can be sent to{' '}
+        <a href={`mailto:${site.email}?subject=Privacy%20question`}>{site.email}</a>.
+        We aim to reply within a few working days. For content corrections, please use
+        the <a href="/contact">contact page</a> so we get the board, class and chapter
+        in one go.
+      </p>
+
+      <div class="legal-note">
+        <strong>In one sentence:</strong> the app knows your syllabus, not your
+        identity. Your study record stays on your phone; only an anonymous install ID,
+        your AI questions and a Google Play purchase token ever reach our server.
+      </div>
+    </article>
+  </div>
+</Layout>

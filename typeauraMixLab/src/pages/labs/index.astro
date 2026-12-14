@@ -1,0 +1,240 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import labsData from '../../data/labs.json';
+
+type Lab = {
+  slug: string;
+  title: string;
+  category: string;
+  categoryLabel: string;
+  kind: string;
+  aim: string;
+  equation: string;
+  tags: string[];
+  palette: {
+    liquid: string;
+    liquidTop: string;
+    accent: string;
+    bubbles?: boolean;
+    precipitate?: boolean;
+  };
+};
+
+const labs = labsData as Lab[];
+
+const groups = [
+  { key: 'all', label: 'All experiments' },
+  { key: 'reaction', label: 'Reaction labs' },
+  { key: 'titration', label: 'Titrations' },
+  { key: 'organic,equilibrium', label: 'Organic & equilibrium' },
+  { key: 'preparation', label: 'Gas preparation' },
+];
+
+const countFor = (key: string) => {
+  if (key === 'all') return labs.length + 1;
+  const parts = key.split(',');
+  return labs.filter((lab) => parts.includes(lab.category)).length;
+};
+
+const description =
+  'Browse checked virtual chemistry experiments: precipitation, gas evolution, titration, organic tests and equilibrium. Run them step by step in Virtual Chemistry Lab.';
+---
+
+<Layout title="Experiment library — pick a reaction and run it" description={description}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Experiment library</p>
+      <h1>Pick a reaction. <span class="gradient-text">Run it yourself.</span></h1>
+      <p class="lede">
+        Step-by-step virtual practicals mapped to NCERT and board syllabi. Choose a
+        lab, add the reagents, and see what happens — before you do it for real.
+      </p>
+      <div class="hero-cta">
+        <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
+          <Icon name="gplay" /> Get the app
+        </a>
+        <a href="/#virtual-lab" class="btn-secondary btn-lg">
+          How the lab works <Icon name="arrow-right" />
+        </a>
+      </div>
+      <ul class="hero-points">
+        <li><Icon name="check" /> Source-checked content</li>
+        <li><Icon name="check" /> CBSE-mapped</li>
+        <li><Icon name="check" /> Works offline</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter experiments">
+        {groups.map((group, index) => (
+          <button
+            class:list={['filter-btn', { active: index === 0 }]}
+            type="button"
+            data-filter={group.key}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {group.label}
+            <span class="filter-count">{countFor(group.key)}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="lab-grid" id="labGrid">
+        {labs.map((lab) => (
+          <a
+            class="lab-card"
+            href={`/labs/${lab.slug}`}
+            data-category={lab.category}
+            style={`--thumb:${lab.palette.accent};--thumb-top:${lab.palette.liquidTop};`}
+          >
+            <div class="lab-thumb">
+              <div class="mini-beaker">
+                <div class="mini-beaker-fill">
+                  {lab.palette.bubbles && (
+                    <>
+                      <span class="mini-bubble"></span>
+                      <span class="mini-bubble"></span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+            <span class="lab-cat">
+              <span class="lab-cat-dot"></span>{lab.categoryLabel}
+            </span>
+            <h3>{lab.title}</h3>
+            <p class="lab-aim">{lab.aim}</p>
+            <div class="lab-eq">{lab.equation}</div>
+            <div class="lab-tags">
+              {lab.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+            <div class="lab-card-foot">
+              <span>Open experiment</span>
+              <Icon name="arrow-right" />
+            </div>
+          </a>
+        ))}
+
+        <div class="lab-card lab-card--preview" data-category="preview">
+          <div class="lab-thumb" style="--thumb:#FB923C">
+            <span class="tile tile--orange" style="width:48px;height:48px;font-size:23px">
+              <Icon name="microscope" />
+            </span>
+          </div>
+          <span class="lab-cat" style="color:var(--orange)">
+            <span class="lab-cat-dot"></span>Qualitative analysis
+          </span>
+          <h3>Salt analysis flow</h3>
+          <p class="lab-aim">
+            Group separation, confirmatory tests and a clean observation record —
+            built for the Class 11–12 practical exam.
+          </p>
+          <div class="lab-tags">
+            <span>In development</span>
+            <span>Class 11–12</span>
+          </div>
+          <div class="lab-card-foot">
+            <span class="preview-badge"><Icon name="clock" /> Coming soon</span>
+            <Icon name="timer" />
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-empty" id="labEmpty">
+        <span class="tile"><Icon name="search" /></span>
+        <p>No experiments in this group yet. Try another filter.</p>
+      </div>
+
+      <div class="lab-library-foot">
+        <span>14 checked labs, plus one preview.</span>
+        <a href={site.playUrl} class="text-link" target="_blank" rel="noopener" style="margin-top:0">
+          The app has 18 reaction labs and 24 practical guides <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">How it runs</p>
+        <h2>Not a video. A sequence of decisions.</h2>
+        <p class="lede">
+          The lab checks what you add, reacts the way the chemistry says it should,
+          and gives you a hint when the step is wrong.
+        </p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num"><Icon name="book-open" /></span>
+          <h3>Read the guide first</h3>
+          <p>Aim, apparatus, chemicals, hazards and expected result — so you know what the practical is supposed to prove.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num"><Icon name="flask" /></span>
+          <h3>Add the reagents</h3>
+          <p>Use the chemical shelf, pour by volume, swirl and heat. Every action is checked against the procedure.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num"><Icon name="sparkles" /></span>
+          <h3>Read the observation</h3>
+          <p>Colour changes, gas, precipitate and temperature appear with the reason, then save to your progress.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band" style="margin-top:0">
+        <h2>Run the experiment, not just the animation.</h2>
+        <p>Every virtual lab is free. Start with one reaction and work through the chapter.</p>
+        <div class="cta-actions">
+          <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
+            <Icon name="gplay" /> Get it on Google Play
+          </a>
+          <a href="/pricing" class="btn-secondary btn-lg">See what is free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.lab-card'));
+    const empty = document.getElementById('labEmpty');
+
+    const applyFilter = (key: string) => {
+      const parts = key.split(',');
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const category = card.dataset.category ?? '';
+        const visible =
+          key === 'all'
+            ? true
+            : parts.includes(category);
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      });
+
+      empty?.classList.toggle('visible', shown === 0);
+
+      buttons.forEach((button) => {
+        const active = button.dataset.filter === key;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter ?? 'all'));
+    });
+
+    applyFilter('all');
+  </script>
+</Layout>

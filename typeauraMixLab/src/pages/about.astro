@@ -1,0 +1,229 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const description =
+  'Why Virtual Chemistry Lab exists: syllabus-first content, honest simulations and local-first privacy for Indian chemistry students in Classes 9–12.';
+---
+
+<Layout title="About — a chemistry lab that fits in a phone" description={description}>
+  <section class="page-hero page-hero--left">
+    <div class="container about-hero-grid">
+      <div>
+        <p class="eyebrow">About us</p>
+        <h1>The practical should not depend on the school's cupboard.</h1>
+        <p class="lede">
+          Virtual Chemistry Lab is an independent study project for Indian students
+          in Classes 9–12. We map every note, question and experiment to the official
+          syllabus — and we are honest about what a simulation can and cannot teach.
+        </p>
+        <div class="about-stats-inline">
+          <div><strong>7</strong><span>Boards</span></div>
+          <div><strong>4</strong><span>Classes</span></div>
+          <div><strong>42</strong><span>Labs &amp; guides</span></div>
+          <div><strong>2</strong><span>Languages</span></div>
+        </div>
+        <div class="hero-cta" style="justify-content:flex-start">
+          <a href="/labs" class="btn-primary btn-lg">Browse the experiments <Icon name="arrow-right" /></a>
+          <a href="/contact" class="btn-secondary btn-lg">Talk to us</a>
+        </div>
+      </div>
+
+      <div class="lang-panel reveal">
+        <span class="tile tile--purple" style="margin-bottom:18px"><Icon name="flask" /></span>
+        <h3>Three rules we do not break</h3>
+        <ul class="check-list check-list--compact" style="margin-top:16px">
+          <li><Icon name="check" /><span><strong>The real lab comes first.</strong> A simulation prepares you; it never claims to replace apparatus, chemicals or a teacher.</span></li>
+          <li><Icon name="check" /><span><strong>Verified content stays verified.</strong> AI explanations are labelled and never folded into notes, reactions or PYQs.</span></li>
+          <li><Icon name="check" /><span><strong>Student data is not a product.</strong> No account, no ads, local-first progress and an honest privacy policy.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">What we believe</p>
+        <h2>Study material should be shaped by the syllabus, not a feed</h2>
+        <p class="lede">
+          The app is built around three ideas: fidelity to the board paper, honest
+          simulations, and a private by-default study space.
+        </p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <span class="tile tile--blue"><Icon name="target" /></span>
+          <h3>Syllabus fidelity</h3>
+          <p>
+            Board → academic year → class → unit → chapter → topic. Each practical is
+            linked to its chapter, each PYQ to its paper, marks and year. New board
+            content is a new curriculum, not a loose article.
+          </p>
+        </div>
+        <div class="value-card reveal">
+          <span class="tile tile--orange"><Icon name="eye-off" /></span>
+          <h3>Honest simulation</h3>
+          <p>
+            Every practical guide lists what the virtual version simplifies or
+            omits. The point is to walk into the real lab with the procedure, the
+            observations and the reasoning already familiar.
+          </p>
+        </div>
+        <div class="value-card reveal">
+          <span class="tile tile--green"><Icon name="shield-check" /></span>
+          <h3>Local-first privacy</h3>
+          <p>
+            Notes, bookmarks, focus sessions and progress stay on your device. There
+            is no account, no advertising ID and no PII. AI text is sent only when
+            you explicitly ask a question.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="content">
+    <div class="container">
+      <div class="section-head reveal" style="max-width:720px">
+        <p class="eyebrow">Content standards</p>
+        <h2>How a piece of content earns its place</h2>
+        <p class="lede">
+          A chapter note or lab is not published because it looks complete. It goes
+          through the same chain as the syllabus it belongs to.
+        </p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-when">Step 01 · Source</div>
+          <div class="timeline-what">
+            <h3>Start from the official document</h3>
+            <p>Board PDFs, NCERT textbooks and prescribed practical lists are the reference. Every syllabus element records its source and section.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-when">Step 02 · Structure</div>
+          <div class="timeline-what">
+            <h3>Map it into the curriculum</h3>
+            <p>Chapters, topics, practicals, concepts and questions are linked by stable IDs, so a student can move from a note to its lab to its PYQs without losing context.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-when">Step 03 · Review</div>
+          <div class="timeline-what">
+            <h3>Draft → reviewed → published</h3>
+            <p>Content carries a review status. Drafts stay out of the app. Published notes, guides, reactions and questions have been checked against the source and a human reviewer.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-when">Step 04 · Keep current</div>
+          <div class="timeline-what">
+            <h3>Versioned by academic year</h3>
+            <p>A syllabus change creates a new academic-year curriculum. Corrections can sync from the content API without shipping a new app build.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="lang-grid">
+        <div class="lang-copy reveal">
+          <p class="eyebrow">AI, kept in its place</p>
+          <h2>The tutor explains. The notes remain the authority.</h2>
+          <p class="lede">
+            An AI answer can be useful and still be wrong. So the tutor is a separate,
+            clearly labelled layer — not a replacement for reviewed content.
+          </p>
+          <ul class="check-list check-list--compact">
+            <li><Icon name="check" /><span><strong>Context, not guesswork.</strong> The tutor receives the board, class, chapter and topic you are studying.</span></li>
+            <li><Icon name="check" /><span><strong>Every answer is labelled</strong> “AI Explanation”, with a reminder to cross-check it.</span></li>
+            <li><Icon name="check" /><span><strong>Never mixed in.</strong> AI does not edit verified notes, reactions or PYQs, and does not enter the question bank.</span></li>
+            <li><Icon name="check" /><span><strong>Only when asked.</strong> Text is sent when you tap an AI action, processed, returned and not stored.</span></li>
+          </ul>
+          <a href="/privacy#ai" class="text-link">Read the AI &amp; data details <Icon name="arrow-right" /></a>
+        </div>
+
+        <div class="lang-panel reveal">
+          <h3>What the tutor is good for</h3>
+          <p>Structured help around the chapter you are already in.</p>
+          <ul class="board-list" style="margin-bottom:20px">
+            <li>
+              <span class="board-name" style="font-size:13.5px">Explain</span>
+              <span class="board-year">Break a reaction into steps</span>
+              <span class="board-state board-state--loaded">Context-aware</span>
+            </li>
+            <li>
+              <span class="board-name" style="font-size:13.5px">Example</span>
+              <span class="board-year">Show a similar solved case</span>
+              <span class="board-state">Bilingual</span>
+            </li>
+            <li>
+              <span class="board-name" style="font-size:13.5px">Analogy</span>
+              <span class="board-year">Connect it to everyday life</span>
+              <span class="board-state">Bilingual</span>
+            </li>
+            <li>
+              <span class="board-name" style="font-size:13.5px">Viva</span>
+              <span class="board-year">Practise likely questions</span>
+              <span class="board-state">Practical</span>
+            </li>
+          </ul>
+          <p class="chips-title">Works in both languages</p>
+          <ul class="chips">
+            <li>English</li>
+            <li>हिंदी</li>
+            <li>Hinglish input</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="about-card reveal" style="margin-bottom:0">
+        <div class="about-person">
+          <div class="founder-avatar" aria-hidden="true">V</div>
+          <div>
+            <p class="about-name">The V-Lab team</p>
+            <p class="about-role">Independent · Built in India</p>
+          </div>
+        </div>
+        <div class="about-text">
+          <h2>Tell us what to fix</h2>
+          <p>
+            The app is built in the open with students, teachers and subject reviewers.
+            If a reaction observation is wrong, a question is tagged to the wrong
+            chapter, or a practical is missing from your board, tell us — every report
+            helps the next student.
+          </p>
+          <div class="about-actions">
+            <a href={`mailto:${site.email}?subject=Virtual%20Chemistry%20Lab%20feedback`} class="btn-primary btn-sm">
+              <Icon name="message-circle" /> Send feedback
+            </a>
+            <a href={`mailto:${site.email}?subject=Content%20correction`} class="btn-secondary btn-sm">
+              <Icon name="bug" /> Report a content issue
+            </a>
+            <a href="/contact" class="btn-secondary btn-sm">
+              <Icon name="mail" /> Contact page
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-band reveal">
+        <h2>Make the practical feel familiar before you enter the lab.</h2>
+        <p>Free to start. Every virtual lab is included.</p>
+        <div class="cta-actions">
+          <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
+            <Icon name="gplay" /> Get it on Google Play
+          </a>
+          <a href="/labs" class="btn-secondary btn-lg">Browse experiments</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

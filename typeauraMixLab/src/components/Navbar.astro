@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { site, navLinks, mobileLinks } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+  if (href.startsWith('/#')) return false;
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+};
+---
+
+<header>
+  <nav class="navbar" aria-label="Main">
+    <div class="nav-inner">
+      <a class="nav-logo" href="/" aria-label={`${site.name} home`}>
+        <span class="logo-mark"><Icon name="flask" /></span>
+        <span class="logo-text">Chemistry Lab<small>VIRTUAL · 9–12</small></span>
+      </a>
+
+      <div class="nav-links">
+        {navLinks.map((link) => (
+          <a href={link.href} class:list={{ active: isActive(link.href) }}>{link.label}</a>
+        ))}
+      </div>
+
+      <a class="nav-demo" href="/labs">Experiment library</a>
+      <a href={site.playUrl} class="btn-nav" target="_blank" rel="noopener">
+        <Icon name="gplay" /> Get the app
+      </a>
+
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile">
+  {mobileLinks.map((link) => (
+    <a href={link.href} class="mobile-nav-link">{link.label}</a>
+  ))}
+  <a href={site.playUrl} class="mobile-download" target="_blank" rel="noopener">
+    <Icon name="gplay" /> Get it on Google Play
+  </a>
+</div>

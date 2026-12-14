@@ -1,0 +1,764 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Phone from '../components/Phone.astro';
+import {
+  site,
+  stats,
+  tools,
+  boards,
+  syllabusChips,
+  faqs,
+  plans,
+  installSteps,
+} from '../data/site';
+
+const description =
+  'Virtual Chemistry Lab turns the CBSE Classes 9–12 syllabus into an interactive bench: step-by-step practicals, titration mode, bilingual notes, PYQs, focus sessions and an AI tutor. Free on Android.';
+---
+
+<Layout title="Learn chemistry by doing — even without a lab" description={description}>
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="badge-dot"></span> CBSE 2026–27 · Classes 9–12</div>
+        <h1 class="hero-title">
+          Learn chemistry<br />by doing.<br />
+          <span class="gradient-text">Even without a lab.</span>
+        </h1>
+        <p class="hero-sub">
+          Run practicals step by step, watch the reaction change colour, and revise
+          with syllabus-mapped notes, PYQs and an AI tutor that knows your chapter.{' '}
+          <strong>No equipment. No risk.</strong>
+        </p>
+        <div class="hero-cta">
+          <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
+            <Icon name="gplay" /> Get it on Google Play
+          </a>
+          <a href="/labs" class="btn-secondary btn-lg">
+            Explore the experiments <Icon name="arrow-right" />
+          </a>
+        </div>
+        <ul class="hero-points">
+          <li><Icon name="check" /> Free to start</li>
+          <li><Icon name="check" /> No sign-up</li>
+          <li><Icon name="check" /> Works offline</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <Phone
+          class="device--hero device--glow"
+          label="The Virtual Chemistry Lab app showing an acid–base practical with a beaker, reagent shelf and step instructions"
+        >
+          <div class="pui" aria-hidden="true">
+            <div class="pui-status">
+              <span>9:41</span>
+              <div class="pui-status-icons"><span></span><span></span><span></span></div>
+            </div>
+            <div class="pui-head">
+              <div class="pui-brand">
+                <span class="logo-mark"><Icon name="flask" /></span> Virtual Lab
+              </div>
+              <span class="pui-dots">•••</span>
+            </div>
+            <div class="pui-body">
+              <div class="pui-row">
+                <span class="pui-chip">CBSE · Class 10</span>
+                <span class="pui-chip pui-chip--ghost">Ch 2</span>
+              </div>
+              <div class="pui-h1">Acids, bases &amp; salts</div>
+              <div class="pui-labwrap">
+                <div class="pui-burette"></div>
+                <div class="pui-beaker">
+                  <div class="pui-liquid">
+                    <span class="pui-bubble"></span>
+                    <span class="pui-bubble"></span>
+                    <span class="pui-bubble"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="pui-step">
+                <span class="pui-step-num">4</span>
+                <div>
+                  <strong>Add NaOH dropwise</strong>
+                  <span>Swirl the flask after every drop</span>
+                </div>
+              </div>
+              <div class="pui-obs"><Icon name="sparkles" /> Observation: permanent pink</div>
+              <div class="pui-bottle-row">
+                <span class="pui-bottle"><i style="--bottle:#93C5FD"></i>HCl</span>
+                <span class="pui-bottle"><i style="--bottle:#F9A8D4"></i>NaOH</span>
+                <span class="pui-bottle"><i style="--bottle:#FCD34D"></i>Indicator</span>
+              </div>
+              <div class="pui-card">
+                <div class="pui-row" style="justify-content:space-between">
+                  <span class="pui-sub">Aim</span>
+                  <span class="pui-sub">0.1 M</span>
+                </div>
+                <strong style="font-size:9px;display:block;margin-top:2px">Study the neutralisation of HCl with NaOH</strong>
+                <div class="pui-progress" style="margin-top:5px"><span style="width:74%"></span></div>
+              </div>
+            </div>
+            <div class="pui-tabs">
+              <span class="pui-tab"><Icon name="book-open" /> Learn</span>
+              <span class="pui-tab pui-tab--active"><Icon name="flask" /> Lab</span>
+              <span class="pui-tab"><Icon name="bot" /> Tutor</span>
+              <span class="pui-tab"><Icon name="chart" /> Progress</span>
+            </div>
+            <div class="pui-homebar"></div>
+          </div>
+        </Phone>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ STATS ═══════════════════════════════ -->
+  <section class="stats-band" aria-label="What is inside the app">
+    <div class="container stats-inner">
+      <p class="stats-title"><span class="live-dot" aria-hidden="true"></span> Inside the lab</p>
+      <div class="stats-grid">
+        {stats.map((stat) => (
+          <div class="stat-card">
+            <div class="stat-value">{stat.value}</div>
+            <div class="stat-label">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ VIRTUAL LAB ════════════════════════ -->
+  <section class="section" id="virtual-lab">
+    <div class="container feature-row feature-row--media-left">
+      <div class="feature-copy reveal">
+        <p class="eyebrow">Virtual lab</p>
+        <h2>A complete chemistry bench, in your pocket</h2>
+        <p class="lede">
+          Every experiment is a real sequence of steps. Add the right reagent and
+          watch the observation update. Add the wrong one and get a hint — not a mess.
+        </p>
+        <ul class="check-list">
+          <li>
+            <Icon name="check" />
+            <span><strong>Step-by-step validation.</strong> The lab checks each addition against the expected procedure before it reacts.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Real visual feedback.</strong> Colour changes, bubbles, precipitates, fumes, heating and sunlight.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Titration mode.</strong> Add titrant in portions, read the burette and stop at the endpoint.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Safe to be wrong.</strong> A wrong drop triggers a contextual hint and teaches the correction.</span>
+          </li>
+        </ul>
+        <a href="/labs" class="text-link">Explore all experiments <Icon name="arrow-right" /></a>
+      </div>
+
+      <div class="feature-media reveal">
+        <Phone
+          label="A titration experiment in the app showing a burette, conical flask and the end-point observation"
+        >
+          <div class="pui" aria-hidden="true">
+            <div class="pui-status">
+              <span>10:24</span>
+              <div class="pui-status-icons"><span></span><span></span><span></span></div>
+            </div>
+            <div class="pui-head">
+              <div class="pui-brand">
+                <span class="logo-mark"><Icon name="flask" /></span> Titration
+              </div>
+              <span class="pui-dots">•••</span>
+            </div>
+            <div class="pui-body">
+              <div class="pui-row">
+                <span class="pui-chip">Class 12</span>
+                <span class="pui-chip pui-chip--ghost">Practical C</span>
+                <span class="pui-chip pui-chip--green">In progress</span>
+              </div>
+              <div class="pui-h1">Acid–base titration</div>
+              <div class="pui-labwrap">
+                <div class="pui-burette"></div>
+                <div class="pui-beaker">
+                  <div class="pui-liquid pui-liquid--purple">
+                    <span class="pui-bubble"></span>
+                    <span class="pui-bubble"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="pui-card">
+                <div class="pui-row" style="justify-content:space-between">
+                  <span class="pui-sub">Burette reading</span>
+                  <span class="pui-sub">Initial &nbsp;→&nbsp; Final</span>
+                </div>
+                <div class="pui-h1" style="font-size:15px;margin-top:2px">10.0 mL&nbsp; →&nbsp; 18.6 mL</div>
+              </div>
+              <div class="pui-obs"><Icon name="sparkles" /> End point: pink turns colourless</div>
+            </div>
+            <div class="pui-tabs">
+              <span class="pui-tab"><Icon name="book-open" /> Guide</span>
+              <span class="pui-tab pui-tab--active"><Icon name="flask" /> Lab</span>
+              <span class="pui-tab"><Icon name="bot" /> Tutor</span>
+              <span class="pui-tab"><Icon name="chart" /> Progress</span>
+            </div>
+            <div class="pui-homebar"></div>
+          </div>
+        </Phone>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ LEARN ══════════════════════════════ -->
+  <section class="section section--alt" id="learn">
+    <div class="container feature-row">
+      <div class="feature-copy reveal">
+        <p class="eyebrow">Learn</p>
+        <h2>Notes, questions and labs on the same map</h2>
+        <p class="lede">
+          No more guessing which chapter a question belongs to. Everything is filed
+          under the same board, class, chapter and topic — so revision follows the paper.
+        </p>
+        <div class="tools-grid">
+          {tools.map((tool) => (
+            <div class="tool">
+              <span class:list={['tile', tool.tile]}><Icon name={tool.icon} /></span>
+              <div>
+                <h3>{tool.title}</h3>
+                <p>{tool.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="feature-media reveal">
+        <Phone
+          label="The Learn tab showing CBSE Class 10 chapters and syllabus progress"
+        >
+          <div class="pui" aria-hidden="true">
+            <div class="pui-status">
+              <span>8:05</span>
+              <div class="pui-status-icons"><span></span><span></span><span></span></div>
+            </div>
+            <div class="pui-head">
+              <div class="pui-brand">
+                <span class="logo-mark"><Icon name="book-open" /></span> Learn
+              </div>
+              <span class="pui-dots">•••</span>
+            </div>
+            <div class="pui-body">
+              <div class="pui-row">
+                <span class="pui-chip pui-chip--green">CBSE 2026–27</span>
+                <span class="pui-chip pui-chip--ghost">Class 10</span>
+              </div>
+              <div class="pui-h1">Chemistry<br />syllabus</div>
+              <div class="pui-card">
+                <div class="pui-row" style="justify-content:space-between">
+                  <span class="pui-sub">Syllabus covered</span>
+                  <strong style="font-size:10px">68%</strong>
+                </div>
+                <div class="pui-progress" style="margin-top:6px"><span style="width:68%"></span></div>
+              </div>
+              <div class="pui-chapter">
+                <span class="pui-chapter-num">1</span>
+                <div class="pui-chapter-body">
+                  <strong>Chemical Reactions &amp; Equations</strong>
+                  <span>12 notes · 8 PYQs</span>
+                  <div class="pui-progress"><span style="width:100%"></span></div>
+                </div>
+                <Icon name="circle-check" />
+              </div>
+              <div class="pui-chapter">
+                <span class="pui-chapter-num">2</span>
+                <div class="pui-chapter-body">
+                  <strong>Acids, Bases and Salts</strong>
+                  <span>9 notes · 14 PYQs</span>
+                  <div class="pui-progress"><span style="width:64%"></span></div>
+                </div>
+                <Icon name="chevron-down" />
+              </div>
+              <div class="pui-chapter">
+                <span class="pui-chapter-num">3</span>
+                <div class="pui-chapter-body">
+                  <strong>Metals and Non-metals</strong>
+                  <span>8 notes · 11 PYQs</span>
+                  <div class="pui-progress"><span style="width:30%"></span></div>
+                </div>
+                <Icon name="chevron-down" />
+              </div>
+              <div class="pui-chapter">
+                <span class="pui-chapter-num">4</span>
+                <div class="pui-chapter-body">
+                  <strong>Carbon and its Compounds</strong>
+                  <span>10 notes · 16 PYQs</span>
+                  <div class="pui-progress"><span style="width:0%"></span></div>
+                </div>
+                <Icon name="chevron-down" />
+              </div>
+            </div>
+            <div class="pui-tabs">
+              <span class="pui-tab pui-tab--active"><Icon name="book-open" /> Learn</span>
+              <span class="pui-tab"><Icon name="flask" /> Lab</span>
+              <span class="pui-tab"><Icon name="bot" /> Tutor</span>
+              <span class="pui-tab"><Icon name="chart" /> Progress</span>
+            </div>
+            <div class="pui-homebar"></div>
+          </div>
+        </Phone>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ AI TUTOR ═══════════════════════════ -->
+  <section class="section" id="ai-tutor">
+    <div class="container feature-row feature-row--media-left">
+      <div class="feature-copy reveal">
+        <p class="eyebrow">AI tutor</p>
+        <h2>Stuck at step four? Ask why.</h2>
+        <p class="lede">
+          The tutor already knows your board, class, chapter and topic. It explains
+          the reaction in the context you are studying, in English or Hindi — and
+          every answer is clearly labelled as AI.
+        </p>
+        <ul class="check-list">
+          <li>
+            <Icon name="check" />
+            <span><strong>Context-aware.</strong> It receives the exact chapter, topic or reaction you are on.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Structured help.</strong> Explain, give an example, build an analogy, or practise viva questions.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Bilingual.</strong> Ask in English or Hindi and get the answer in the same language.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Kept separate.</strong> AI explanations are never mixed into verified notes or PYQs.</span>
+          </li>
+        </ul>
+        <a href="/about#content" class="text-link">How we label verified content <Icon name="arrow-right" /></a>
+      </div>
+
+      <div class="feature-media reveal">
+        <Phone
+          label="The AI Tutor answering a CBSE Class 10 question about phenolphthalein and neutralisation"
+        >
+          <div class="pui" aria-hidden="true">
+            <div class="pui-status">
+              <span>7:48</span>
+              <div class="pui-status-icons"><span></span><span></span><span></span></div>
+            </div>
+            <div class="pui-head">
+              <div class="pui-brand">
+                <span class="logo-mark"><Icon name="bot" /></span> AI Tutor
+              </div>
+              <span class="pui-dots">•••</span>
+            </div>
+            <div class="pui-body">
+              <div class="pui-row">
+                <span class="pui-chip">Class 10 · Ch 2</span>
+                <span class="pui-chip pui-chip--ghost">Acids &amp; bases</span>
+              </div>
+              <div class="pui-chat">
+                <div class="pui-msg pui-msg--user">
+                  Why does the pink colour disappear when I add HCl?
+                </div>
+                <div class="pui-msg pui-msg--ai">
+                  <span class="pui-ai-label"><Icon name="sparkles" /> AI explanation</span>
+                  Phenolphthalein is pink in a <strong>base</strong>. As HCl neutralises
+                  the NaOH, the solution stops being basic, so the indicator turns
+                  colourless at the endpoint.
+                </div>
+                <div class="pui-quick">
+                  <span>Show the equation</span>
+                  <span>Viva question</span>
+                </div>
+                <div class="pui-card">
+                  <div class="pui-sub" style="margin-bottom:3px">Related checked note</div>
+                  <strong style="font-size:8.5px">Neutralisation &amp; indicators</strong>
+                  <div class="pui-sub" style="margin-top:2px">NCERT Class 10 · Ch 2.1</div>
+                </div>
+              </div>
+              <div class="pui-input">
+                Ask about this chapter…
+                <b><Icon name="send" /></b>
+              </div>
+            </div>
+            <div class="pui-tabs">
+              <span class="pui-tab"><Icon name="book-open" /> Learn</span>
+              <span class="pui-tab"><Icon name="flask" /> Lab</span>
+              <span class="pui-tab pui-tab--active"><Icon name="bot" /> Tutor</span>
+              <span class="pui-tab"><Icon name="chart" /> Progress</span>
+            </div>
+            <div class="pui-homebar"></div>
+          </div>
+        </Phone>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOCUS ══════════════════════════════ -->
+  <section class="section section--alt" id="focus">
+    <div class="container feature-row">
+      <div class="feature-copy reveal">
+        <p class="eyebrow">Focus &amp; progress</p>
+        <h2>Study with a timer. Watch progress build.</h2>
+        <p class="lede">
+          Start a 10- or 15-minute focus session, run the practical, and let the app
+          record what you finish. Streaks, focus time, accuracy and practical
+          completion stay on your device.
+        </p>
+        <ul class="check-list">
+          <li>
+            <Icon name="check" />
+            <span><strong>Focus sessions.</strong> 10, 15 or a custom 5–180 minute session with a pause-and-resume timer.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Streaks and time.</strong> A daily streak for days with at least one completed session.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Practical progress.</strong> Completed practicals, attempts and best run for every chapter.</span>
+          </li>
+          <li>
+            <Icon name="check" />
+            <span><strong>Accuracy, on Premium.</strong> Correct-to-wrong action ratio and a seven-day activity heatmap.</span>
+          </li>
+        </ul>
+        <a href="/pricing" class="text-link">See what Premium adds <Icon name="arrow-right" /></a>
+      </div>
+
+      <div class="feature-media reveal">
+        <Phone
+          label="The Progress tab with 68 percent syllabus coverage, a six-day streak and weekly focus activity"
+        >
+          <div class="pui" aria-hidden="true">
+            <div class="pui-status">
+              <span>18:30</span>
+              <div class="pui-status-icons"><span></span><span></span><span></span></div>
+            </div>
+            <div class="pui-head">
+              <div class="pui-brand">
+                <span class="logo-mark"><Icon name="chart" /></span> Progress
+              </div>
+              <span class="pui-dots">•••</span>
+            </div>
+            <div class="pui-body">
+              <div class="pui-row">
+                <span class="pui-chip pui-chip--ghost">Class 10 · CBSE</span>
+                <span class="pui-chip pui-chip--green">On track</span>
+              </div>
+              <div class="pui-ring">
+                <div class="pui-ring-inner">
+                  <strong>68%</strong>
+                  <span>Syllabus covered</span>
+                </div>
+              </div>
+              <div class="pui-metrics">
+                <div class="pui-metric"><strong>6</strong><span>day streak</span></div>
+                <div class="pui-metric"><strong>42m</strong><span>focus time</span></div>
+                <div class="pui-metric"><strong>82%</strong><span>accuracy</span></div>
+              </div>
+              <div class="pui-chart">
+                <span style="height:36%"></span>
+                <span style="height:58%"></span>
+                <span style="height:42%"></span>
+                <span style="height:72%"></span>
+                <span style="height:50%"></span>
+                <span style="height:90%"></span>
+                <span style="height:66%"></span>
+              </div>
+              <div class="pui-chapter">
+                <span class="pui-chapter-num"><Icon name="flask" /></span>
+                <div class="pui-chapter-body">
+                  <strong>Neutralisation practical</strong>
+                  <span>Completed · 12 min focus</span>
+                </div>
+                <Icon name="circle-check" />
+              </div>
+            </div>
+            <div class="pui-tabs">
+              <span class="pui-tab"><Icon name="book-open" /> Learn</span>
+              <span class="pui-tab"><Icon name="flask" /> Lab</span>
+              <span class="pui-tab"><Icon name="bot" /> Tutor</span>
+              <span class="pui-tab pui-tab--active"><Icon name="chart" /> Progress</span>
+            </div>
+            <div class="pui-homebar"></div>
+          </div>
+        </Phone>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ BOARDS ═════════════════════════════ -->
+  <section class="section" id="boards">
+    <div class="container">
+      <div class="lang-grid">
+        <div class="lang-copy reveal">
+          <p class="eyebrow">Boards &amp; syllabus</p>
+          <h2>Built for how your board teaches</h2>
+          <p class="lede">
+            Start with CBSE 2026–27, or switch to your state board. Every syllabus
+            is versioned by academic year, mapped chapter by chapter and traced back
+            to an official source.
+          </p>
+          <ul class="check-list check-list--compact">
+            <li><Icon name="check" /><span><strong>CBSE 2026–27</strong> loaded for Classes 9–12, with practicals linked to chapters.</span></li>
+            <li><Icon name="check" /><span>UP Board, Rajasthan, Haryana, Uttarakhand, Punjab and CISCE content ready in the pipeline.</span></li>
+            <li><Icon name="check" /><span>Chapter weightage, theory and practical marks, question types and exam patterns.</span></li>
+            <li><Icon name="check" /><span>English and Hindi on every screen, with source attribution on every element.</span></li>
+            <li><Icon name="check" /><span>You can change board or class any time without losing your notes.</span></li>
+          </ul>
+          <dl class="figures">
+            <div><dt>Boards</dt><dd>7</dd></div>
+            <div><dt>Academic year</dt><dd>26–27</dd></div>
+            <div><dt>Classes</dt><dd>9–12</dd></div>
+            <div><dt>Languages</dt><dd>2</dd></div>
+          </dl>
+        </div>
+
+        <div class="lang-panel reveal">
+          <h3>Pick your board. The syllabus follows.</h3>
+          <p>Each board and academic year is its own curriculum, so chapters, practicals and exam patterns never mix.</p>
+          <ul class="board-list">
+            {boards.map((board) => (
+              <li>
+                <span class="board-name">{board.name}</span>
+                <span class="board-year">{board.detail}</span>
+                <span class:list={['board-state', { 'board-state--loaded': board.loaded }]}>{board.state}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="chips-title">Chapters you can study</p>
+          <ul class="chips">
+            {syllabusChips.map((chip) => <li>{chip}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PRIVACY ════════════════════════════ -->
+  <section class="section section--alt" id="privacy">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Privacy</p>
+        <h2>A study app should not need to know who you are</h2>
+        <p class="lede">
+          No account, no ads, no phone number. Your notes, focus sessions and
+          progress are local by default — because a student's data is not a product.
+        </p>
+      </div>
+      <div class="privacy-grid">
+        <div class="privacy-item reveal">
+          <span class="tile"><Icon name="database" /></span>
+          <h3>Local-first by design</h3>
+          <p>Notes, bookmarks, attempts and progress live on your device. Core features work offline.</p>
+        </div>
+        <div class="privacy-item reveal">
+          <span class="tile"><Icon name="users" /></span>
+          <h3>No account needed</h3>
+          <p>Install and start studying. No login, no email, no phone number, no profile.</p>
+        </div>
+        <div class="privacy-item reveal">
+          <span class="tile"><Icon name="bot" /></span>
+          <h3>AI only when you ask</h3>
+          <p>Your chapter context is sent only when you tap Ask AI, processed and returned — not stored.</p>
+        </div>
+        <div class="privacy-item reveal">
+          <span class="tile"><Icon name="shield-check" /></span>
+          <h3>Purchases stay with Google Play</h3>
+          <p>Premium is paid through Google Play and verified server-side. We never see your card.</p>
+        </div>
+      </div>
+      <p class="section-foot">
+        <a href="/privacy" class="text-link">Read the privacy policy <Icon name="arrow-right" /></a>
+        <a href="/contact" class="text-link text-link--muted">Ask a privacy question</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PRICING ════════════════════════════ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Pricing</p>
+        <h2>Start free. Upgrade once.</h2>
+        <p class="lede">
+          Every lab, note and practical guide is free. Premium is a{' '}
+          <strong>one-time ₹99 unlock</strong> for all PYQs and detailed analytics —
+          not a subscription.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        {plans.map((plan) => (
+          <div class:list={['pricing-card', { 'pricing-card--featured': plan.featured }, 'reveal']}>
+            <div class="pricing-head">
+              <h3>
+                {plan.name}
+                {plan.featured && <span class="pricing-badge">One-time</span>}
+              </h3>
+              <p class="pricing-for">{plan.audience}</p>
+            </div>
+            <div class="pricing-price">
+              <span class="pricing-amount">{plan.price}</span>
+              <span class="pricing-period">{plan.period}</span>
+            </div>
+            <p class="pricing-alt">{plan.alt}</p>
+            <a
+              href={plan.ctaHref}
+              class:list={[plan.ctaStyle, 'pricing-cta']}
+              target="_blank"
+              rel="noopener"
+            >
+              {plan.cta}
+            </a>
+            <ul class="pricing-list">
+              {plan.features.map((feature) => (
+                <li><Icon name="check" />{feature}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <p class="pricing-howto">
+        <strong>How to upgrade:</strong> install the app, open <strong>Premium</strong>, and pay securely through
+        Google Play. Your purchase is tied to your Google account and can be restored on the same account.
+      </p>
+      <p class="section-foot">
+        <a href="/pricing" class="text-link">Compare Free and Premium <Icon name="arrow-right" /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ INSTALL ═════════════════════════════ -->
+  <section class="section section--alt" id="install">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Get started</p>
+        <h2>Your first practical in three steps</h2>
+      </div>
+      <ol class="steps">
+        {installSteps.map((step, index) => (
+          <li class="step reveal">
+            <span class="step-num">{index + 1}</span>
+            <h3>{step.title}</h3>
+            <p set:html={step.text} />
+            {step.href && step.linkLabel && (
+              <a href={step.href} class="text-link" target="_blank" rel="noopener">
+                {step.linkLabel} <Icon name="arrow-right" />
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <details class="hindi-guide reveal">
+        <summary>
+          <span lang="hi">हिंदी में install कैसे करें?</span>
+          <span class="faq-chev" aria-hidden="true"><Icon name="chevron-down" /></span>
+        </summary>
+        <ol class="hindi-steps" lang="hi">
+          <li>ऊपर दिए <strong>Get it on Google Play</strong> बटन पर टैप करें।</li>
+          <li>Play Store पर <strong>Install</strong> दबाएं और ऐप इंस्टॉल होने का इंतज़ार करें।</li>
+          <li>ऐप खोलें, अपना <strong>बोर्ड (CBSE 2026–27)</strong> और <strong>कक्षा</strong> चुनें।</li>
+          <li><strong>Lab</strong> टैब में जाकर कोई प्रयोग चुनें, फिर <strong>Start Virtual Lab</strong> दबाएं।</li>
+          <li>रसायन डालें, प्रेक्षण देखें और अपनी प्रगति <strong>Progress</strong> टैब में ट्रैक करें।</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FAQ ════════════════════════════════ -->
+  <section class="section" id="faq">
+    <div class="container faq-layout">
+      <div class="faq-intro reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered</h2>
+        <p class="lede">
+          Boards, offline use, simulations, AI answers and pricing: the questions
+          students and teachers ask before starting.
+        </p>
+        <p class="faq-contact">
+          Still have a question? <a href={`mailto:${site.email}?subject=Virtual%20Chemistry%20Lab%20question`}>Email us</a>
+        </p>
+      </div>
+
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>
+              {faq.q}
+              <span class="faq-chev" aria-hidden="true"><Icon name="chevron-down" /></span>
+            </summary>
+            <div class="faq-answer">
+              <p>{faq.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ABOUT + CTA ════════════════════════ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-card reveal">
+        <div class="about-person">
+          <div class="founder-avatar" aria-hidden="true">V</div>
+          <div>
+            <p class="about-name">Virtual Chemistry Lab</p>
+            <p class="about-role">Built in India for Classes 9–12</p>
+          </div>
+        </div>
+        <div class="about-text">
+          <h2>Why we built a lab that fits in a phone</h2>
+          <p>
+            Many schools do not have the equipment, chemicals or time to let every
+            student run every prescribed practical. A video demonstration is not the
+            same as doing it either.
+          </p>
+          <p>
+            So we built a bench where a student can add the reagent themselves, make
+            the mistake, see the observation and understand why. The content follows
+            official board syllabi and is checked source by source. The goal is not
+            to replace the real lab — it is to make sure no student walks into it
+            unprepared.
+          </p>
+          <div class="about-actions">
+            <a href={`mailto:${site.email}?subject=Virtual%20Chemistry%20Lab%20feedback`} class="btn-secondary btn-sm">
+              <Icon name="message-circle" /> Give feedback
+            </a>
+            <a href={`mailto:${site.email}?subject=Content%20correction`} class="btn-secondary btn-sm">
+              <Icon name="bug" /> Report a content issue
+            </a>
+            <a href={`mailto:${site.email}?subject=Feature%20request`} class="btn-secondary btn-sm">
+              <Icon name="lightbulb" /> Request a feature
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-band reveal">
+        <h2>Your next practical is already set up.</h2>
+        <p>Free on Google Play. No sign-up, no card, no lab booking.</p>
+        <div class="cta-actions">
+          <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
+            <Icon name="gplay" /> Get it on Google Play
+          </a>
+          <a href="/labs" class="btn-secondary btn-lg">Browse the experiment library</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

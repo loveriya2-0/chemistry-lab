@@ -1,0 +1,21 @@
+{
+  "name": "typeaura-mix-lab",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "assets": "node scripts/build-assets.mjs",
+    "labs": "node scripts/build-labs.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
