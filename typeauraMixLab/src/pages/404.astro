@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 ---
 
 <Layout title="Page not found" description="That page is not on this bench. Head back to the experiment library.">
@@ -14,10 +15,10 @@ import { site } from '../data/site';
         The experiment library is a good place to start again.
       </p>
       <div class="hero-cta" style="justify-content:center">
-        <a href="/labs" class="btn-primary btn-lg">
+        <a href={withBase('/labs')} class="btn-primary btn-lg">
           <Icon name="flask" /> Browse experiments
         </a>
-        <a href="/" class="btn-secondary btn-lg">
+        <a href={withBase('/')} class="btn-secondary btn-lg">
           <Icon name="arrow-left" /> Back home
         </a>
       </div>

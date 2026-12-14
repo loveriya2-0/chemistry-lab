@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 
 const year = site.year;
 ---
@@ -9,7 +10,7 @@ const year = site.year;
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="nav-logo" href="/" aria-label={`${site.name} home`}>
+        <a class="nav-logo" href={withBase('/')} aria-label={`${site.name} home`}>
           <span class="logo-mark"><Icon name="flask" /></span>
           <span class="logo-text">Chemistry Lab<small>VIRTUAL · 9–12</small></span>
         </a>
@@ -24,29 +25,29 @@ const year = site.year;
 
       <nav class="footer-col" aria-label="Product">
         <p class="footer-h">Product</p>
-        <a href="/#virtual-lab">Virtual lab</a>
-        <a href="/#learn">Learn</a>
-        <a href="/#ai-tutor">AI tutor</a>
-        <a href="/#boards">Boards</a>
-        <a href="/labs">Experiment library</a>
-        <a href="/pricing">Pricing</a>
+        <a href={withBase('/#virtual-lab')}>Virtual lab</a>
+        <a href={withBase('/#learn')}>Learn</a>
+        <a href={withBase('/#ai-tutor')}>AI tutor</a>
+        <a href={withBase('/#boards')}>Boards</a>
+        <a href={withBase('/labs')}>Experiment library</a>
+        <a href={withBase('/pricing')}>Pricing</a>
       </nav>
 
       <nav class="footer-col" aria-label="Support">
         <p class="footer-h">Support</p>
-        <a href="/#install">How to install</a>
-        <a href="/#faq">FAQ</a>
-        <a href="/contact">Contact</a>
+        <a href={withBase('/#install')}>How to install</a>
+        <a href={withBase('/#faq')}>FAQ</a>
+        <a href={withBase('/contact')}>Contact</a>
         <a href={`mailto:${site.email}?subject=Virtual%20Chemistry%20Lab%20feedback`}>Give feedback</a>
         <a href={`mailto:${site.email}?subject=Content%20correction`}>Report a content issue</a>
       </nav>
 
       <nav class="footer-col" aria-label="Legal">
         <p class="footer-h">Legal</p>
-        <a href="/privacy">Privacy policy</a>
-        <a href="/privacy#rights">Your data</a>
-        <a href="/privacy#ai">AI &amp; content</a>
-        <a href="/about">About us</a>
+        <a href={withBase('/privacy')}>Privacy policy</a>
+        <a href={withBase('/privacy#rights')}>Your data</a>
+        <a href={withBase('/privacy#ai')}>AI &amp; content</a>
+        <a href={withBase('/about')}>About us</a>
       </nav>
     </div>
 

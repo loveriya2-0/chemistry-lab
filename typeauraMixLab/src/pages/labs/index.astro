@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { site } from '../../data/site';
+import { withBase } from '../../lib/paths';
 import labsData from '../../data/labs.json';
 
 type Lab = {
@@ -55,7 +56,7 @@ const description =
         <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
           <Icon name="gplay" /> Get the app
         </a>
-        <a href="/#virtual-lab" class="btn-secondary btn-lg">
+        <a href={withBase('/#virtual-lab')} class="btn-secondary btn-lg">
           How the lab works <Icon name="arrow-right" />
         </a>
       </div>
@@ -87,7 +88,7 @@ const description =
         {labs.map((lab) => (
           <a
             class="lab-card"
-            href={`/labs/${lab.slug}`}
+            href={withBase(`/labs/${lab.slug}`)}
             data-category={lab.category}
             style={`--thumb:${lab.palette.accent};--thumb-top:${lab.palette.liquidTop};`}
           >
@@ -197,7 +198,7 @@ const description =
           <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
             <Icon name="gplay" /> Get it on Google Play
           </a>
-          <a href="/pricing" class="btn-secondary btn-lg">See what is free</a>
+          <a href={withBase('/pricing')} class="btn-secondary btn-lg">See what is free</a>
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 
 const description =
   'Why Virtual Chemistry Lab exists: syllabus-first content, honest simulations and local-first privacy for Indian chemistry students in Classes 9–12.';
@@ -25,8 +26,8 @@ const description =
           <div><strong>2</strong><span>Languages</span></div>
         </div>
         <div class="hero-cta" style="justify-content:flex-start">
-          <a href="/labs" class="btn-primary btn-lg">Browse the experiments <Icon name="arrow-right" /></a>
-          <a href="/contact" class="btn-secondary btn-lg">Talk to us</a>
+          <a href={withBase('/labs')} class="btn-primary btn-lg">Browse the experiments <Icon name="arrow-right" /></a>
+          <a href={withBase('/contact')} class="btn-secondary btn-lg">Talk to us</a>
         </div>
       </div>
 
@@ -143,7 +144,7 @@ const description =
             <li><Icon name="check" /><span><strong>Never mixed in.</strong> AI does not edit verified notes, reactions or PYQs, and does not enter the question bank.</span></li>
             <li><Icon name="check" /><span><strong>Only when asked.</strong> Text is sent when you tap an AI action, processed, returned and not stored.</span></li>
           </ul>
-          <a href="/privacy#ai" class="text-link">Read the AI &amp; data details <Icon name="arrow-right" /></a>
+          <a href={withBase('/privacy#ai')} class="text-link">Read the AI &amp; data details <Icon name="arrow-right" /></a>
         </div>
 
         <div class="lang-panel reveal">
@@ -207,7 +208,7 @@ const description =
             <a href={`mailto:${site.email}?subject=Content%20correction`} class="btn-secondary btn-sm">
               <Icon name="bug" /> Report a content issue
             </a>
-            <a href="/contact" class="btn-secondary btn-sm">
+            <a href={withBase('/contact')} class="btn-secondary btn-sm">
               <Icon name="mail" /> Contact page
             </a>
           </div>
@@ -221,7 +222,7 @@ const description =
           <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
             <Icon name="gplay" /> Get it on Google Play
           </a>
-          <a href="/labs" class="btn-secondary btn-lg">Browse experiments</a>
+          <a href={withBase('/labs')} class="btn-secondary btn-lg">Browse experiments</a>
         </div>
       </div>
     </div>

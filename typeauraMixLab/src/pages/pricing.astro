@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { site, plans, compareRows, faqs } from '../data/site';
+import { withBase } from '../lib/paths';
 
 const pricingFaqs = [
   {
@@ -165,7 +166,7 @@ const description =
         <h2>Before you upgrade</h2>
         <p class="lede">What is free, what Premium adds, and how the Google Play purchase behaves.</p>
         <p class="faq-contact">
-          Another question? <a href="/contact">Contact us</a>
+          Another question? <a href={withBase('/contact')}>Contact us</a>
         </p>
       </div>
       <div class="faq-list">
@@ -191,7 +192,7 @@ const description =
           <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
             <Icon name="gplay" /> Start free
           </a>
-          <a href="/labs" class="btn-secondary btn-lg">Browse experiments</a>
+          <a href={withBase('/labs')} class="btn-secondary btn-lg">Browse experiments</a>
         </div>
       </div>
     </div>

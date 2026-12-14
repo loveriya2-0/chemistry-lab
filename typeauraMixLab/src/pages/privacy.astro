@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 
 const description =
   'How Virtual Chemistry Lab handles your data: local-first notes and progress, no account, anonymous content sync, AI questions only when you ask, and Google Play purchases.';
@@ -27,7 +28,7 @@ const updated = '14 December 2026';
   <section class="page-hero page-hero--left">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href={withBase('/')}>Home</a>
         <Icon name="arrow-right" />
         <span aria-current="page">Privacy</span>
       </nav>
@@ -213,7 +214,7 @@ const updated = '14 December 2026';
         Questions about privacy, data deletion or a purchase entitlement can be sent to{' '}
         <a href={`mailto:${site.email}?subject=Privacy%20question`}>{site.email}</a>.
         We aim to reply within a few working days. For content corrections, please use
-        the <a href="/contact">contact page</a> so we get the board, class and chapter
+        the <a href={withBase('/contact')}>contact page</a> so we get the board, class and chapter
         in one go.
       </p>
 

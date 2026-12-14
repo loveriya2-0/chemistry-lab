@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 
 const description =
   'Contact Virtual Chemistry Lab: report a content error, suggest an experiment, ask about Premium or raise a privacy question.';
@@ -35,7 +36,7 @@ const guides = [
   <section class="page-hero page-hero--left">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href={withBase('/')}>Home</a>
         <Icon name="arrow-right" />
         <span aria-current="page">Contact</span>
       </nav>
@@ -145,7 +146,7 @@ const guides = [
         <h3><span class="tile tile--green" style="width:30px;height:30px;font-size:15px;border-radius:8px"><Icon name="shield-check" /></span>Privacy requests</h3>
         <p>
           For data deletion or a privacy question, read the
-          <a href="/privacy" style="color:var(--accent-light)">privacy policy</a> first,
+          <a href={withBase('/privacy')} style="color:var(--accent-light)">privacy policy</a> first,
           then email with “Privacy” in the subject.
         </p>
         <a class="contact-email" href={`mailto:${site.email}?subject=Privacy%20question`}>
@@ -156,10 +157,10 @@ const guides = [
       <div class="contact-card">
         <h3><span class="tile tile--cyan" style="width:30px;height:30px;font-size:15px;border-radius:8px"><Icon name="clock" /></span>Before you write</h3>
         <p>
-          Check the <a href="/#faq" style="color:var(--accent-light)">FAQ</a> — boards,
+          Check the <a href={withBase('/#faq')} style="color:var(--accent-light)">FAQ</a> — boards,
           offline use, Premium restore and the AI tutor are covered there. For an
           experiment, the full guide is already on
-          <a href="/labs" style="color:var(--accent-light)">the labs page</a>.
+          <a href={withBase('/labs')} style="color:var(--accent-light)">the labs page</a>.
         </p>
       </div>
     </aside>
@@ -174,7 +175,7 @@ const guides = [
           <a href={`mailto:${site.email}?subject=Content%20correction`} class="btn-primary btn-lg">
             <Icon name="mail" /> Email a correction
           </a>
-          <a href="/about#content" class="btn-secondary btn-lg">How content is reviewed</a>
+          <a href={withBase('/about#content')} class="btn-secondary btn-lg">How content is reviewed</a>
         </div>
       </div>
     </div>

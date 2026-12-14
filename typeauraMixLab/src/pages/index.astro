@@ -12,6 +12,7 @@ import {
   plans,
   installSteps,
 } from '../data/site';
+import { withBase } from '../lib/paths';
 
 const description =
   'Virtual Chemistry Lab turns the CBSE Classes 9–12 syllabus into an interactive bench: step-by-step practicals, titration mode, bilingual notes, PYQs, focus sessions and an AI tutor. Free on Android.';
@@ -36,7 +37,7 @@ const description =
           <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
             <Icon name="gplay" /> Get it on Google Play
           </a>
-          <a href="/labs" class="btn-secondary btn-lg">
+          <a href={withBase('/labs')} class="btn-secondary btn-lg">
             Explore the experiments <Icon name="arrow-right" />
           </a>
         </div>
@@ -157,7 +158,7 @@ const description =
             <span><strong>Safe to be wrong.</strong> A wrong drop triggers a contextual hint and teaches the correction.</span>
           </li>
         </ul>
-        <a href="/labs" class="text-link">Explore all experiments <Icon name="arrow-right" /></a>
+        <a href={withBase('/labs')} class="text-link">Explore all experiments <Icon name="arrow-right" /></a>
       </div>
 
       <div class="feature-media reveal">
@@ -343,7 +344,7 @@ const description =
             <span><strong>Kept separate.</strong> AI explanations are never mixed into verified notes or PYQs.</span>
           </li>
         </ul>
-        <a href="/about#content" class="text-link">How we label verified content <Icon name="arrow-right" /></a>
+        <a href={withBase('/about#content')} class="text-link">How we label verified content <Icon name="arrow-right" /></a>
       </div>
 
       <div class="feature-media reveal">
@@ -433,7 +434,7 @@ const description =
             <span><strong>Accuracy, on Premium.</strong> Correct-to-wrong action ratio and a seven-day activity heatmap.</span>
           </li>
         </ul>
-        <a href="/pricing" class="text-link">See what Premium adds <Icon name="arrow-right" /></a>
+        <a href={withBase('/pricing')} class="text-link">See what Premium adds <Icon name="arrow-right" /></a>
       </div>
 
       <div class="feature-media reveal">
@@ -580,8 +581,8 @@ const description =
         </div>
       </div>
       <p class="section-foot">
-        <a href="/privacy" class="text-link">Read the privacy policy <Icon name="arrow-right" /></a>
-        <a href="/contact" class="text-link text-link--muted">Ask a privacy question</a>
+        <a href={withBase('/privacy')} class="text-link">Read the privacy policy <Icon name="arrow-right" /></a>
+        <a href={withBase('/contact')} class="text-link text-link--muted">Ask a privacy question</a>
       </p>
     </div>
   </section>
@@ -636,7 +637,7 @@ const description =
         Google Play. Your purchase is tied to your Google account and can be restored on the same account.
       </p>
       <p class="section-foot">
-        <a href="/pricing" class="text-link">Compare Free and Premium <Icon name="arrow-right" /></a>
+        <a href={withBase('/pricing')} class="text-link">Compare Free and Premium <Icon name="arrow-right" /></a>
       </p>
     </div>
   </section>
@@ -756,7 +757,7 @@ const description =
           <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
             <Icon name="gplay" /> Get it on Google Play
           </a>
-          <a href="/labs" class="btn-secondary btn-lg">Browse the experiment library</a>
+          <a href={withBase('/labs')} class="btn-secondary btn-lg">Browse the experiment library</a>
         </div>
       </div>
     </div>

@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import Beaker from '../../components/Beaker.astro';
 import { site } from '../../data/site';
 import labExtras from '../../data/lab-extras';
+import { withBase } from '../../lib/paths';
 import labsData from '../../data/labs.json';
 
 type Lab = {
@@ -65,7 +66,7 @@ const description = `${lab.aim} ${lab.equation}`.slice(0, 158);
   <section class="lab-detail-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/labs">Experiment library</a>
+        <a href={withBase('/labs')}>Experiment library</a>
         <Icon name="arrow-right" />
         <span aria-current="page">{lab.title}</span>
       </nav>
@@ -93,7 +94,7 @@ const description = `${lab.aim} ${lab.equation}`.slice(0, 158);
             <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
               <Icon name="play" /> Try it in the app
             </a>
-            <a href="/labs" class="btn-secondary btn-lg">
+            <a href={withBase('/labs')} class="btn-secondary btn-lg">
               All experiments <Icon name="arrow-right" />
             </a>
           </div>
@@ -266,12 +267,12 @@ const description = `${lab.aim} ${lab.equation}`.slice(0, 158);
             <h3>Related experiments</h3>
             <div class="aside-links">
               {related.map((item) => (
-                <a class="aside-link" href={`/labs/${item.slug}`}>
+                <a class="aside-link" href={withBase(`/labs/${item.slug}`)}>
                   {item.title}
                   <Icon name="arrow-right" />
                 </a>
               ))}
-              <a class="aside-link" href="/labs">
+              <a class="aside-link" href={withBase('/labs')}>
                 Browse all experiments
                 <Icon name="arrow-right" />
               </a>
@@ -284,7 +285,7 @@ const description = `${lab.aim} ${lab.equation}`.slice(0, 158);
     {(previous || next) && (
       <nav class="prevnext" aria-label="More experiments">
         {previous ? (
-          <a href={`/labs/${previous.slug}`}>
+          <a href={withBase(`/labs/${previous.slug}`)}>
             <small>Previous experiment</small>
             <span><Icon name="arrow-left" /> {previous.title}</span>
           </a>
@@ -292,12 +293,12 @@ const description = `${lab.aim} ${lab.equation}`.slice(0, 158);
           <span></span>
         )}
         {next ? (
-          <a class="next" href={`/labs/${next.slug}`}>
+          <a class="next" href={withBase(`/labs/${next.slug}`)}>
             <small>Next experiment</small>
             <span>{next.title} <Icon name="arrow-right" /></span>
           </a>
         ) : (
-          <a class="next" href="/labs">
+          <a class="next" href={withBase('/labs')}>
             <small>Keep exploring</small>
             <span>All experiments <Icon name="arrow-right" /></span>
           </a>
@@ -312,7 +313,7 @@ const description = `${lab.aim} ${lab.equation}`.slice(0, 158);
         <a href={site.playUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
           <Icon name="gplay" /> Get it on Google Play
         </a>
-        <a href="/labs" class="btn-secondary btn-lg">Browse more experiments</a>
+        <a href={withBase('/labs')} class="btn-secondary btn-lg">Browse more experiments</a>
       </div>
     </div>
   </div>
