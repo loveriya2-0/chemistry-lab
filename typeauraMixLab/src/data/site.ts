@@ -16,7 +16,6 @@ export const navLinks = [
   { label: 'Learn', href: '/#learn' },
   { label: 'AI Tutor', href: '/#ai-tutor' },
   { label: 'Boards', href: '/#boards' },
-  { label: 'Pricing', href: '/pricing' },
   { label: 'About', href: '/about' },
 ];
 
@@ -103,7 +102,7 @@ export const syllabusChips = [
 export const faqs = [
   {
     q: 'Is Virtual Chemistry Lab really free?',
-    a: 'Yes. Notes, concepts, every virtual lab, all practical guides, practice questions, focus mode and basic progress are free. Premium is a one-time ₹99 unlock for all PYQs and detailed analytics. It is not a subscription, and there is no card or login needed to start.',
+    a: 'Yes. The app is free to download and use. Every virtual lab, practical guide, notes and concept page, practice question, focus session and progress view is open without a subscription, paywall or login. There is no card required to start.',
   },
   {
     q: 'Which boards and classes are covered?',
@@ -130,10 +129,6 @@ export const faqs = [
     a: 'There is no account, no ads and no PII. Personal notes, bookmarks, focus sessions and progress stay on your device. If cloud content sync is enabled, the app sends an anonymous install ID with board and class so it can serve the right syllabus. Text reaches the AI server only when you explicitly ask a question.',
   },
   {
-    q: 'What does Premium unlock?',
-    a: 'A one-time ₹99 Google Play purchase unlocks all PYQs in the Exam Zone, PYQ practice, detailed accuracy analytics and chapter/topic drill-downs. Notes, labs, practical guides, focus mode and basic progress stay free. Purchases are verified server-side and can be restored on the same Google account.',
-  },
-  {
     q: 'Which platforms and Android versions are supported?',
     a: 'The app runs on Android 5.0 (Lollipop) and above, and Android is the platform we support today. There is no account wall: your study data is local by default.',
   },
@@ -141,60 +136,6 @@ export const faqs = [
     q: 'How do I get help or report a content issue?',
     a: 'Use the contact page or email us with the board, class, chapter and, if possible, a screenshot. Content corrections are checked against the official syllabus or textbook source before they are published.',
   },
-];
-
-export const plans = [
-  {
-    name: 'Free',
-    audience: 'For every student',
-    price: '₹0',
-    period: 'forever',
-    alt: 'No card, no login.',
-    featured: false,
-    cta: 'Start free',
-    ctaHref: site.playUrl,
-    ctaStyle: 'btn-secondary',
-    features: [
-      'Every virtual lab and practical guide',
-      'Syllabus-mapped notes and concepts',
-      'Practice questions for every chapter',
-      'Focus mode, streaks and basic progress',
-      'AI tutor in English and Hindi',
-      'Chapter and concept browsing',
-    ],
-  },
-  {
-    name: 'Premium',
-    audience: 'For board-exam preparation',
-    price: '₹99',
-    period: 'one-time',
-    alt: 'No subscription. No renewal.',
-    featured: true,
-    cta: 'Get Premium',
-    ctaHref: site.playUrl,
-    ctaStyle: 'btn-primary',
-    features: [
-      'Everything in Free, plus:',
-      'All previous year questions (Exam Zone)',
-      'PYQ practice by chapter, year and marks',
-      'Detailed accuracy and activity analytics',
-      'Chapter and topic progress drill-down',
-      'Restore on the same Google account',
-    ],
-  },
-];
-
-export const compareRows = [
-  { label: 'Notes, concepts and practical guides', free: true, premium: true },
-  { label: 'All virtual labs and practicals', free: true, premium: true },
-  { label: 'Practice questions', free: true, premium: true },
-  { label: 'Focus mode, streak and basic progress', free: true, premium: true },
-  { label: 'AI tutor', free: true, premium: true },
-  { label: 'All PYQs and Exam Zone', free: false, premium: true },
-  { label: 'PYQ practice mode', free: false, premium: true },
-  { label: 'Detailed accuracy analytics', free: false, premium: true },
-  { label: 'Chapter / topic drill-down', free: false, premium: true },
-  { label: 'Price', free: '₹0', premium: '₹99 once' },
 ];
 
 export const installSteps = [

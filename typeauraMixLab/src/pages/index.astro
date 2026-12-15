@@ -9,7 +9,6 @@ import {
   boards,
   syllabusChips,
   faqs,
-  plans,
   installSteps,
 } from '../data/site';
 import { withBase } from '../lib/paths';
@@ -431,10 +430,10 @@ const description =
           </li>
           <li>
             <Icon name="check" />
-            <span><strong>Accuracy, on Premium.</strong> Correct-to-wrong action ratio and a seven-day activity heatmap.</span>
+            <span><strong>Accuracy and activity.</strong> Correct-to-wrong action ratio and a seven-day activity heatmap.</span>
           </li>
         </ul>
-        <a href={withBase('/pricing')} class="text-link">See what Premium adds <Icon name="arrow-right" /></a>
+        <a href={site.playUrl} class="text-link" target="_blank" rel="noopener">Start a focus session in the app <Icon name="arrow-right" /></a>
       </div>
 
       <div class="feature-media reveal">
@@ -576,8 +575,8 @@ const description =
         </div>
         <div class="privacy-item reveal">
           <span class="tile"><Icon name="shield-check" /></span>
-          <h3>Purchases stay with Google Play</h3>
-          <p>Premium is paid through Google Play and verified server-side. We never see your card.</p>
+          <h3>You stay in control</h3>
+          <p>Clear the app's storage or uninstall any time. There is no account to close and no profile left behind.</p>
         </div>
       </div>
       <p class="section-foot">
@@ -587,63 +586,8 @@ const description =
     </div>
   </section>
 
-  <!-- ═══════════════════════════════ PRICING ════════════════════════════ -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <div class="section-head section-head--center reveal">
-        <p class="eyebrow">Pricing</p>
-        <h2>Start free. Upgrade once.</h2>
-        <p class="lede">
-          Every lab, note and practical guide is free. Premium is a{' '}
-          <strong>one-time ₹99 unlock</strong> for all PYQs and detailed analytics —
-          not a subscription.
-        </p>
-      </div>
-
-      <div class="pricing-grid">
-        {plans.map((plan) => (
-          <div class:list={['pricing-card', { 'pricing-card--featured': plan.featured }, 'reveal']}>
-            <div class="pricing-head">
-              <h3>
-                {plan.name}
-                {plan.featured && <span class="pricing-badge">One-time</span>}
-              </h3>
-              <p class="pricing-for">{plan.audience}</p>
-            </div>
-            <div class="pricing-price">
-              <span class="pricing-amount">{plan.price}</span>
-              <span class="pricing-period">{plan.period}</span>
-            </div>
-            <p class="pricing-alt">{plan.alt}</p>
-            <a
-              href={plan.ctaHref}
-              class:list={[plan.ctaStyle, 'pricing-cta']}
-              target="_blank"
-              rel="noopener"
-            >
-              {plan.cta}
-            </a>
-            <ul class="pricing-list">
-              {plan.features.map((feature) => (
-                <li><Icon name="check" />{feature}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <p class="pricing-howto">
-        <strong>How to upgrade:</strong> install the app, open <strong>Premium</strong>, and pay securely through
-        Google Play. Your purchase is tied to your Google account and can be restored on the same account.
-      </p>
-      <p class="section-foot">
-        <a href={withBase('/pricing')} class="text-link">Compare Free and Premium <Icon name="arrow-right" /></a>
-      </p>
-    </div>
-  </section>
-
   <!-- ═══════════════════════════════ INSTALL ═════════════════════════════ -->
-  <section class="section section--alt" id="install">
+  <section class="section" id="install">
     <div class="container">
       <div class="section-head section-head--center reveal">
         <p class="eyebrow">Get started</p>
@@ -681,13 +625,13 @@ const description =
   </section>
 
   <!-- ═══════════════════════════════ FAQ ════════════════════════════════ -->
-  <section class="section" id="faq">
+  <section class="section section--alt" id="faq">
     <div class="container faq-layout">
       <div class="faq-intro reveal">
         <p class="eyebrow">FAQ</p>
         <h2>Questions, answered</h2>
         <p class="lede">
-          Boards, offline use, simulations, AI answers and pricing: the questions
+          Boards, offline use, simulations and AI answers: the questions
           students and teachers ask before starting.
         </p>
         <p class="faq-contact">

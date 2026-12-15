@@ -5,14 +5,13 @@ import { site } from '../data/site';
 import { withBase } from '../lib/paths';
 
 const description =
-  'How Virtual Chemistry Lab handles your data: local-first notes and progress, no account, anonymous content sync, AI questions only when you ask, and Google Play purchases.';
+  'How Virtual Chemistry Lab handles your data: local-first notes and progress, no account, anonymous content sync, and AI questions only when you ask.';
 
 const sections = [
   { id: 'summary', label: 'The short version' },
   { id: 'on-device', label: 'What stays on your device' },
   { id: 'sync', label: 'Content sync' },
   { id: 'ai', label: 'AI tutor' },
-  { id: 'purchases', label: 'Premium purchases' },
   { id: 'website', label: 'This website' },
   { id: 'children', label: 'Students and children' },
   { id: 'rights', label: 'Your choices' },
@@ -21,7 +20,7 @@ const sections = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const updated = '14 December 2026';
+const updated = '15 December 2026';
 ---
 
 <Layout title="Privacy policy — your notes stay on your device" description={description}>
@@ -70,7 +69,6 @@ const updated = '14 December 2026';
         <li>Study data — notes, bookmarks, attempts, focus sessions, progress and settings — is stored locally on your device.</li>
         <li>Content sync sends an anonymous install ID plus board, class, app version and platform so the right syllabus can be served.</li>
         <li>The AI tutor works only when you tap an AI action. It receives your question, the current board/class/chapter/topic context and your language — not your notes or progress.</li>
-        <li>Premium is a one-time purchase handled by Google Play. We receive a purchase token to verify the entitlement; we never see your card details.</li>
         <li>This marketing website is static. It sets no analytics or advertising cookies.</li>
       </ul>
 
@@ -84,14 +82,12 @@ const updated = '14 December 2026';
         <li>Personal notes, highlights and bookmarks.</li>
         <li>Virtual lab attempts, observations, answers and completed practicals.</li>
         <li>Focus sessions, streaks, focus time, accuracy and other progress statistics.</li>
-        <li>Premium entitlement status after verification (the verified status is cached so the app works offline).</li>
         <li>App preferences such as theme, font size and timer length.</li>
       </ul>
       <p>
         You can delete all of this from the app's settings where available, or by
         clearing the app's storage in Android settings, or by uninstalling the app.
-        Uninstalling also removes local data; it does not cancel a Google Play
-        purchase.
+        Uninstalling also removes local data.
       </p>
 
       <h2 id="sync">Content sync</h2>
@@ -138,25 +134,6 @@ const updated = '14 December 2026';
         content in the app.
       </p>
 
-      <h2 id="purchases">Premium purchases</h2>
-      <p>
-        Premium is a one-time in-app purchase processed by <strong>Google Play</strong>.
-        Google handles payment and tax. We never receive or store your card or bank
-        details.
-      </p>
-      <p>
-        To unlock and restore Premium, our server verifies the purchase with the Google
-        Play Developer API. For that verification we process the purchase token,
-        product ID, order ID and the app's anonymous install ID. This record is used
-        only to confirm entitlement, prevent fraud and support restore requests. It is
-        not linked to your name or Google account by us.
-      </p>
-      <p>
-        Google's handling of payment data is governed by
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
-        Refund requests are handled through Google Play under its policies.
-      </p>
-
       <h2 id="website">This website</h2>
       <p>
         This is a static informational website. It does not create accounts, run
@@ -189,14 +166,14 @@ const updated = '14 December 2026';
         <li><strong>Delete local data:</strong> clear the app's storage in Android settings, or uninstall the app.</li>
         <li><strong>Stop content sync:</strong> the app remains usable with bundled content; you can restrict background data for the app in Android settings.</li>
         <li><strong>Avoid AI processing:</strong> simply do not tap an AI action. All core study features work without it.</li>
-        <li><strong>Ask a question or request deletion:</strong> email <a href={`mailto:${site.email}`}>{site.email}</a> with enough detail for us to locate the relevant record (for example, a purchase order ID for entitlement support).</li>
+        <li><strong>Ask a question or request deletion:</strong> email <a href={`mailto:${site.email}`}>{site.email}</a> with enough detail for us to locate the relevant record.</li>
       </ul>
 
       <h2 id="security">Security and retention</h2>
       <p>
         API traffic uses HTTPS. Access to server systems is restricted, and we keep
-        only the data needed to operate content sync, AI requests and purchase
-        verification. Operational logs are retained for a limited period and then
+        only the data needed to operate content sync and AI requests. Operational
+        logs are retained for a limited period and then
         deleted or aggregated. No system is perfectly secure, but we do not hold the
         kind of personal profile that makes a breach catastrophic for students.
       </p>
@@ -211,7 +188,7 @@ const updated = '14 December 2026';
 
       <h2 id="contact">Contact</h2>
       <p>
-        Questions about privacy, data deletion or a purchase entitlement can be sent to{' '}
+        Questions about privacy or data deletion can be sent to{' '}
         <a href={`mailto:${site.email}?subject=Privacy%20question`}>{site.email}</a>.
         We aim to reply within a few working days. For content corrections, please use
         the <a href={withBase('/contact')}>contact page</a> so we get the board, class and chapter
@@ -220,8 +197,8 @@ const updated = '14 December 2026';
 
       <div class="legal-note">
         <strong>In one sentence:</strong> the app knows your syllabus, not your
-        identity. Your study record stays on your phone; only an anonymous install ID,
-        your AI questions and a Google Play purchase token ever reach our server.
+        identity. Your study record stays on your phone; only an anonymous install ID
+        and your AI questions ever reach our server.
       </div>
     </article>
   </div>
